@@ -26,7 +26,7 @@ import ScrollReveal from '@/components/ScrollReveal';
 import { siteConfig, ServiceItem } from '@/data/siteConfig';
 import { getContactData } from '@/lib/contactStore';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 function ServiceIcon({ name }: { name: ServiceItem['iconName'] }) {
   switch (name) {
@@ -61,8 +61,8 @@ export default async function HomePage() {
             HERO SECTION
             ================================================================= */}
         <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy via-brand-slate to-[#0F172A] text-white">
-          <div className="absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-brand-orange/20 rounded-full blur-3xl pointer-events-none animate-glow-drift" />
-          <div className="absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none animate-glow-drift" />
+          <div className="hidden sm:block absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-brand-orange/20 rounded-full blur-3xl pointer-events-none animate-glow-drift" />
+          <div className="hidden sm:block absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none animate-glow-drift" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-12 lg:py-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center">
@@ -191,6 +191,8 @@ export default async function HomePage() {
                       alt="Lodge and Stay Booking Lounge Reception"
                       fill
                       priority
+                      quality={80}
+                      sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute top-2.5 left-2.5 bg-brand-navy/90 backdrop-blur-sm text-white text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow">
@@ -312,6 +314,8 @@ export default async function HomePage() {
                           src={service.image}
                           alt={service.title}
                           fill
+                          quality={80}
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                         <span className="absolute top-2.5 right-2.5 text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 sm:py-1 rounded-full bg-white/95 text-brand-navy shadow-sm">
@@ -420,6 +424,8 @@ export default async function HomePage() {
                       src={item.src}
                       alt={item.title}
                       fill
+                      quality={80}
+                      sizes="(max-width: 1024px) 50vw, 25vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
