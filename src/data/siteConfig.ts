@@ -28,11 +28,12 @@ export interface FaqItem {
 
 export const siteConfig = {
   brand: {
-    name: 'First Delivery Couriers & Travel Desk',
-    shortName: 'First Delivery',
+    name: 'BookOnCall India',
+    shortName: 'BookOnCall',
+    domain: 'https://www.bookoncallindia.com',
     tagline: 'Lodge, Bus, Airport, Ticket Bookings & Express Courier — All On One Call',
     description:
-      'Instant phone & WhatsApp booking desk for Lodge & Room Stays, Bus Tickets, Airport & Flight Bookings, All Travel Tickets, and Express Doorstep Courier Services.',
+      'BookOnCall India — Instant phone & WhatsApp booking desk for Lodge & Room Stays, Bus Tickets, Airport & Flight Bookings, All Travel Tickets, and Express Doorstep Courier Services.',
     established: '2019',
   },
   contact: {
@@ -41,8 +42,8 @@ export const siteConfig = {
     phoneHref: 'tel:8292798682',
     whatsappNumber: '918292798682', // Country code + number without '+' or spaces
     defaultWhatsappMessage:
-      'Hello! I want to enquire about Lodge / Bus / Airport / Ticket Booking or Courier Pickup.',
-    email: 'support@firstdeliverycouriers.com',
+      'Hello BookOnCall India! I want to enquire about Lodge / Bus / Airport / Ticket Booking or Courier Pickup.',
+    email: 'support@bookoncallindia.com',
     address: 'Shop No. 14, Ground Floor, Central Travel & Courier Hub, Main Road',
     city: 'Serving Local & All-India Routes',
     hours: 'Mon – Sun: 7:00 AM – 11:00 PM (Urgent Calls Supported)',

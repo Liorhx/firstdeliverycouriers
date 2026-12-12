@@ -10,19 +10,31 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.bookoncallindia.com'),
+  alternates: {
+    canonical: '/',
+  },
   title: `${siteConfig.brand.name} | Lodge, Bus, Airport, Ticket Bookings & Courier`,
   description: siteConfig.brand.description,
+  icons: {
+    icon: '/icon.svg',
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
+  },
   keywords: [
+    'bookoncallindia',
+    'book on call india',
     'lodge booking call',
     'bus booking call',
     'airport booking call',
     'tickets booking call',
     'courier service',
-    'first delivery couriers',
   ],
   openGraph: {
     title: `${siteConfig.brand.name} | Lodge, Bus, Airport & Ticket Bookings on Call`,
     description: siteConfig.brand.description,
+    url: 'https://www.bookoncallindia.com/',
+    siteName: siteConfig.brand.name,
     type: 'website',
   },
 };

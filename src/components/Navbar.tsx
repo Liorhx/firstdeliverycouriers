@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Phone, MessageCircle, Menu, X, PackageCheck, Clock } from 'lucide-react';
+import { Phone, MessageCircle, Menu, X, Clock } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
 import type { ContactData } from '@/lib/contactStore';
 
@@ -46,16 +46,59 @@ export default function Navbar({ contact }: { contact: ContactData }) {
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo */}
           <a href="#" className="flex items-center gap-2 sm:gap-2.5 group min-w-0">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-brand-navy flex items-center justify-center text-white shadow-sm group-hover:bg-brand-orange transition-colors shrink-0">
-              <PackageCheck className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl shadow-sm group-hover:scale-105 transition-transform shrink-0 overflow-hidden">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 64 64"
+                fill="none"
+                className="w-full h-full"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="navBgGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#0F172A" />
+                    <stop offset="100%" stopColor="#0B132B" />
+                  </linearGradient>
+                  <linearGradient id="navAccentGrad" x1="14" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#FB923C" />
+                    <stop offset="100%" stopColor="#EA580C" />
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#navBgGrad)" />
+                <rect x="3" y="3" width="58" height="58" rx="15" stroke="#1E293B" strokeWidth="2" />
+                <path
+                  d="M14 44C18 50 25 53 33 53C44.5 53 53 44.5 53 33"
+                  stroke="url(#navAccentGrad)"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  opacity="0.45"
+                />
+                <path
+                  d="M23.5 18.5C22.4 16 19.6 15.2 17.5 16.5C15.1 18 14 20.8 14.5 24C16 34.4 25.6 44 36 45.5C39.2 46 42 44.9 43.5 42.5C44.8 40.4 44 37.6 41.5 36.5L36.8 34.4C35 33.6 32.9 34.2 31.8 35.8L30.3 37.8C27.2 36.1 24.4 33.3 22.7 30.2L24.7 28.7C26.3 27.6 26.9 25.5 26.1 23.7L23.5 18.5Z"
+                  fill="url(#navAccentGrad)"
+                />
+                <path
+                  d="M35 20.5C38.6 21.1 41.4 23.9 42 27.5"
+                  stroke="#FFFFFF"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M35 14C42.2 14.9 47.6 20.3 48.5 27.5"
+                  stroke="#FDBA74"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                />
+                <circle cx="49" cy="15" r="5.5" fill="#10B981" stroke="#0B132B" strokeWidth="2.5" />
+              </svg>
             </div>
             <div className="leading-tight min-w-0">
               <span className="block font-extrabold text-sm sm:text-lg text-brand-navy tracking-tight truncate">
                 {siteConfig.brand.shortName}
-                <span className="text-brand-orange"> Travel &amp; Couriers</span>
+                <span className="text-brand-orange"> India</span>
               </span>
               <span className="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-500 truncate">
-                Lodge • Bus • Airport • Tickets • Parcel
+                bookoncallindia.com • Lodge • Bus • Airport
               </span>
             </div>
           </a>
