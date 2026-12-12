@@ -32,23 +32,23 @@ export default function QuickBookingForm() {
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-2xl text-slate-900">
-      <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+    <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-4 sm:p-7 shadow-2xl text-slate-900">
+      <div className="flex items-center justify-between gap-2 pb-3 sm:pb-4 border-b border-slate-100">
         <div>
-          <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-orange">
+          <span className="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-brand-orange">
             Instant Booking Desk
           </span>
-          <h2 className="text-lg sm:text-xl font-extrabold text-brand-navy mt-0.5">
+          <h2 className="text-base sm:text-xl font-extrabold text-brand-navy mt-0.5">
             Book in 30 Seconds on WhatsApp
           </h2>
         </div>
-        <div className="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
-          <MessageCircle className="w-5 h-5" />
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
+          <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4 pt-4">
-        <div className="space-y-1.5">
+      <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 pt-3 sm:pt-4">
+        <div className="space-y-1">
           <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
             <Briefcase className="w-3.5 h-3.5 text-brand-orange" />
             Select Service
@@ -56,7 +56,7 @@ export default function QuickBookingForm() {
           <select
             value={serviceType}
             onChange={(e) => setServiceType(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-brand-orange focus:bg-white"
+            className="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold focus:outline-none focus:border-brand-orange focus:bg-white"
           >
             {serviceOptions.map((opt) => (
               <option key={opt} value={opt}>
@@ -66,7 +66,7 @@ export default function QuickBookingForm() {
           </select>
         </div>
 
-        <div className="space-y-1.5">
+        <div className="space-y-1">
           <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-emerald-600" />
             {serviceType === 'Lodge Booking'
@@ -85,33 +85,33 @@ export default function QuickBookingForm() {
                 ? 'e.g. Near Railway Station / City Center'
                 : 'e.g. Lucknow to Delhi / Airport'
             }
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-brand-orange focus:bg-white transition"
+            className="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-brand-orange focus:bg-white transition"
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-slate-500" />
-              Date / Urgency
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+          <div className="space-y-1">
+            <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+              <Calendar className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+              <span>Date / Timing</span>
             </label>
             <input
               type="text"
               required
               value={dateOrPickup}
               onChange={(e) => setDateOrPickup(e.target.value)}
-              placeholder="e.g. Today 8 PM / 15 Dec"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-brand-orange focus:bg-white transition"
+              placeholder="Today 8 PM"
+              className="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-brand-orange focus:bg-white transition"
             />
           </div>
 
-          <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700">
+          <div className="space-y-1">
+            <label className="text-xs font-bold text-slate-700 truncate block">
               {serviceType === 'Lodge Booking'
                 ? 'Rooms / Guests'
                 : serviceType === 'Courier / Parcel Pickup'
                 ? 'Approx. Weight'
-                : 'Passengers / Class'}
+                : 'Seats / Class'}
             </label>
             <input
               type="text"
@@ -119,36 +119,36 @@ export default function QuickBookingForm() {
               onChange={(e) => setGuestsOrDetails(e.target.value)}
               placeholder={
                 serviceType === 'Lodge Booking'
-                  ? 'e.g. 1 AC Room, 2 Guests'
+                  ? '1 AC Room'
                   : serviceType === 'Courier / Parcel Pickup'
-                  ? 'e.g. 2 kg Box'
-                  : 'e.g. 2 Seats AC Sleeper'
+                  ? '2 kg Box'
+                  : '2 Seats AC'
               }
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-brand-orange focus:bg-white transition"
+              className="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-brand-orange focus:bg-white transition"
             />
           </div>
         </div>
 
         <button
           type="submit"
-          className="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition-all active:scale-[0.99]"
+          className="w-full py-3 sm:py-3.5 px-4 rounded-xl sm:rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition-all active:scale-[0.99]"
         >
           <MessageCircle className="w-4 h-4" />
           <span>Send Request on WhatsApp</span>
           <ArrowRight className="w-4 h-4" />
         </button>
 
-        <div className="flex items-center justify-between gap-2 pt-1 text-[11px] text-slate-500">
+        <div className="flex items-center justify-between gap-2 pt-0.5 text-[11px] text-slate-500">
           <span className="inline-flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            Instant confirmation
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <span>Instant confirm</span>
           </span>
           <a
             href={siteConfig.contact.phoneHref}
             className="inline-flex items-center gap-1 font-bold text-brand-navy hover:text-brand-orange"
           >
-            <Phone className="w-3 h-3" />
-            Or call {siteConfig.contact.phoneDisplay}
+            <Phone className="w-3 h-3 shrink-0" />
+            <span>{siteConfig.contact.phoneDisplay}</span>
           </a>
         </div>
       </form>

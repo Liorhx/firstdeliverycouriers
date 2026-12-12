@@ -18,42 +18,44 @@ export default function Navbar() {
   return (
     <>
       {/* Top Announcement / Quick Contact Strip */}
-      <div className="bg-brand-navy text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-brand-orange" />
-              <span>{siteConfig.contact.hours}</span>
+      <div className="bg-brand-navy text-slate-200 text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="inline-flex items-center gap-1 truncate">
+              <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-orange shrink-0" />
+              <span className="truncate sm:hidden">Open Daily: 7 AM – 11 PM</span>
+              <span className="hidden sm:inline">{siteConfig.contact.hours}</span>
             </span>
-            <span className="hidden sm:inline text-slate-500">|</span>
-            <span className="hidden sm:inline text-emerald-400 font-semibold">
+            <span className="hidden md:inline text-slate-500">|</span>
+            <span className="hidden md:inline text-emerald-400 font-semibold">
               Lodge • Bus • Airport • Tickets &amp; Courier On Call
             </span>
           </div>
           <a
             href={siteConfig.contact.phoneHref}
-            className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-brand-orange transition-colors"
+            className="inline-flex items-center gap-1 font-semibold text-white hover:text-brand-orange transition-colors shrink-0"
           >
-            <Phone className="w-3.5 h-3.5 text-brand-orange" />
-            <span>Booking Call: {siteConfig.contact.phoneDisplay}</span>
+            <Phone className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-orange" />
+            <span className="hidden sm:inline">Booking Call: </span>
+            <span>{siteConfig.contact.phoneDisplay}</span>
           </a>
         </div>
       </div>
 
       {/* Main Sticky Header */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo */}
-          <a href="#" className="flex items-center gap-2.5 group">
-            <div className="w-10 h-10 rounded-xl bg-brand-navy flex items-center justify-center text-white shadow-sm group-hover:bg-brand-orange transition-colors">
-              <PackageCheck className="w-5 h-5" />
+          <a href="#" className="flex items-center gap-2 sm:gap-2.5 group min-w-0">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-brand-navy flex items-center justify-center text-white shadow-sm group-hover:bg-brand-orange transition-colors shrink-0">
+              <PackageCheck className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div className="leading-tight">
-              <span className="block font-extrabold text-base sm:text-lg text-brand-navy tracking-tight">
+            <div className="leading-tight min-w-0">
+              <span className="block font-extrabold text-sm sm:text-lg text-brand-navy tracking-tight truncate">
                 {siteConfig.brand.shortName}
                 <span className="text-brand-orange"> Travel &amp; Couriers</span>
               </span>
-              <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+              <span className="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-500 truncate">
                 Lodge • Bus • Airport • Tickets • Parcel
               </span>
             </div>
@@ -73,10 +75,10 @@ export default function Navbar() {
           </nav>
 
           {/* Desktop Call & WhatsApp CTAs */}
-          <div className="hidden md:flex items-center gap-2.5">
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <a
               href={siteConfig.contact.phoneHref}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-brand-navy font-bold text-xs transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-brand-navy font-bold text-xs transition-all"
             >
               <Phone className="w-4 h-4 text-brand-orange" />
               <span>Call Now</span>
@@ -85,7 +87,7 @@ export default function Navbar() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp</span>
@@ -96,7 +98,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100"
+            className="md:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 shrink-0"
             aria-label="Toggle Menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -105,23 +107,23 @@ export default function Navbar() {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-3 shadow-lg">
-            <div className="flex flex-col space-y-1">
+          <div className="md:hidden bg-white border-t border-slate-200 px-3 py-3 space-y-2.5 shadow-lg">
+            <div className="flex flex-col space-y-0.5">
               {navLinks.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="py-2.5 px-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-navy"
+                  className="py-2 px-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-navy"
                 >
                   {item.label}
                 </a>
               ))}
             </div>
-            <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
               <a
                 href={siteConfig.contact.phoneHref}
-                className="flex items-center justify-center gap-2 py-2.5 rounded-xl border border-slate-300 font-bold text-xs text-brand-navy"
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-slate-300 font-bold text-xs text-brand-navy"
               >
                 <Phone className="w-4 h-4 text-brand-orange" />
                 Call Now
@@ -130,7 +132,7 @@ export default function Navbar() {
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs"
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs"
               >
                 <MessageCircle className="w-4 h-4" />
                 WhatsApp
