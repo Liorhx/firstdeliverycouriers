@@ -78,25 +78,45 @@ export default function HomePage() {
                   <strong className="text-white">Fast Doorstep Courier</strong>.
                 </p>
 
+                {/* Prominent Large Phone Number Callout in Hero */}
+                <a
+                  href={siteConfig.contact.phoneHref}
+                  className="inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-orange-400/50 backdrop-blur-md transition-all"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-orange flex items-center justify-center text-white shrink-0 shadow">
+                      <Phone className="w-5 h-5 sm:w-6 sm:h-6" />
+                    </div>
+                    <div className="leading-tight">
+                      <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-orange-300">
+                        24/7 Direct Booking Helpline (Tap to Call)
+                      </span>
+                      <span className="block text-xl sm:text-3xl font-black text-white tracking-wide tabular-nums">
+                        {siteConfig.contact.phoneDisplay}
+                      </span>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-5 h-5 text-orange-300 sm:hidden shrink-0" />
+                </a>
+
                 {/* Primary Hero Action Buttons */}
-                <div className="grid grid-cols-2 sm:flex sm:flex-row gap-2.5 sm:gap-3.5 pt-0.5">
+                <div className="grid grid-cols-1 sm:flex sm:flex-row gap-2.5 sm:gap-3.5 pt-0.5">
                   <a
                     href={buildWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-3 sm:px-6 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-base shadow-lg shadow-emerald-950/30 transition-all active:scale-[0.98]"
+                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-xl sm:rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-950/30 transition-all active:scale-[0.98]"
                   >
-                    <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-                    <span>WhatsApp</span>
-                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 hidden sm:inline" />
+                    <MessageCircle className="w-5 h-5 shrink-0" />
+                    <span>WhatsApp {siteConfig.contact.phoneDisplay}</span>
                   </a>
 
                   <a
                     href={siteConfig.contact.phoneHref}
-                    className="inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-3 sm:px-6 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-100 text-brand-navy font-extrabold text-xs sm:text-base shadow-lg transition-all active:scale-[0.98]"
+                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-100 text-brand-navy font-black text-sm sm:text-lg shadow-lg transition-all active:scale-[0.98] tabular-nums"
                   >
-                    <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-brand-orange shrink-0" />
-                    <span>Call Now</span>
+                    <Phone className="w-5 h-5 text-brand-orange shrink-0" />
+                    <span>Call {siteConfig.contact.phoneDisplay}</span>
                   </a>
                 </div>
 
@@ -186,7 +206,7 @@ export default function HomePage() {
                     {siteConfig.lodgeSpotlight.description}
                   </p>
 
-                  <ul className="space-y-1.5 sm:space-y-2.5">
+                  <ul className="space-y-1.5 sm:space-y-2">
                     {siteConfig.lodgeSpotlight.highlights.map((item) => (
                       <li
                         key={item}
@@ -198,24 +218,38 @@ export default function HomePage() {
                     ))}
                   </ul>
 
-                  <div className="grid grid-cols-2 sm:flex sm:flex-row gap-2.5 sm:gap-3 pt-1">
+                  {/* Large Phone Highlight for Lodge Booking */}
+                  <a
+                    href={siteConfig.contact.phoneHref}
+                    className="flex items-center justify-between gap-3 p-3 sm:p-3.5 rounded-xl bg-brand-navy text-white hover:bg-slate-800 transition-colors shadow"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Phone className="w-5 h-5 text-brand-orange shrink-0" />
+                      <div>
+                        <span className="block text-[10px] uppercase tracking-wider text-orange-300 font-bold">
+                          Lodge Booking Call Number
+                        </span>
+                        <span className="block text-lg sm:text-2xl font-black tracking-wide tabular-nums">
+                          {siteConfig.contact.phoneDisplay}
+                        </span>
+                      </div>
+                    </div>
+                    <span className="text-xs font-bold bg-brand-orange px-3 py-1.5 rounded-lg shrink-0">
+                      Call Now
+                    </span>
+                  </a>
+
+                  <div className="grid grid-cols-1 sm:flex sm:flex-row gap-2.5 pt-0.5">
                     <a
                       href={buildWhatsAppUrl(
                         `Hello ${siteConfig.brand.name}! I want to book a Lodge Room. Please share available rooms and tariff.`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="sm:flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3.5 px-3 sm:px-5 rounded-xl sm:rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition-all"
+                      className="sm:flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition-all"
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" />
-                      <span>Book Lodge</span>
-                    </a>
-                    <a
-                      href={siteConfig.contact.phoneHref}
-                      className="inline-flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3.5 px-3 sm:px-5 rounded-xl sm:rounded-2xl bg-brand-navy hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm shadow-md transition-all"
-                    >
-                      <Phone className="w-4 h-4 text-brand-orange shrink-0" />
-                      <span>Call Now</span>
+                      <span>Book Lodge on WhatsApp</span>
                     </a>
                   </div>
                 </div>
@@ -237,8 +271,14 @@ export default function HomePage() {
                 What We Handle For You On Call &amp; WhatsApp
               </h2>
               <p className="text-xs sm:text-base text-slate-600">
-                Lodge stays, bus tickets, airport bookings, travel tickets, and doorstep parcel
-                deliveries—managed directly by our experienced desk.
+                Call directly on{' '}
+                <a
+                  href={siteConfig.contact.phoneHref}
+                  className="font-black text-base sm:text-xl text-brand-navy underline decoration-brand-orange decoration-2 underline-offset-4 tabular-nums"
+                >
+                  {siteConfig.contact.phoneDisplay}
+                </a>{' '}
+                for Lodge, Bus, Airport, Ticket bookings &amp; Doorstep Courier.
               </p>
             </div>
 
@@ -301,26 +341,25 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  {/* Card Footer CTAs */}
-                  <div className="px-4 pb-4 sm:px-6 sm:pb-6 pt-2.5 sm:pt-3 border-t border-slate-100 flex items-center gap-2">
+                  {/* Card Footer CTAs with Clear Big Number */}
+                  <div className="px-4 pb-4 sm:px-6 sm:pb-6 pt-3 border-t border-slate-100 space-y-2">
+                    <a
+                      href={siteConfig.contact.phoneHref}
+                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-black text-sm sm:text-base tabular-nums transition-colors shadow-sm"
+                    >
+                      <Phone className="w-4 h-4 text-brand-orange shrink-0" />
+                      <span>Call {siteConfig.contact.phoneDisplay}</span>
+                    </a>
                     <a
                       href={buildWhatsAppUrl(
                         `Hello ${siteConfig.brand.name}, I want to enquire about "${service.title}".`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 sm:py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm transition-colors"
                     >
-                      <MessageCircle className="w-3.5 h-3.5" />
+                      <MessageCircle className="w-4 h-4 shrink-0" />
                       <span>Book on WhatsApp</span>
-                    </a>
-                    <a
-                      href={siteConfig.contact.phoneHref}
-                      className="inline-flex items-center justify-center gap-1.5 py-2 sm:py-2.5 px-3.5 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs transition-colors"
-                      title="Call Now"
-                    >
-                      <Phone className="w-3.5 h-3.5 text-brand-orange" />
-                      <span>Call</span>
                     </a>
                   </div>
                 </div>
@@ -349,10 +388,10 @@ export default function HomePage() {
               </div>
               <a
                 href={siteConfig.contact.phoneHref}
-                className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-sm shrink-0"
+                className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-brand-navy hover:bg-slate-800 text-white font-black text-sm sm:text-lg shadow-md tabular-nums shrink-0"
               >
-                <Phone className="w-4 h-4 text-brand-orange" />
-                <span>Speak With Our Desk</span>
+                <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-brand-orange shrink-0" />
+                <span>Call {siteConfig.contact.phoneDisplay}</span>
               </a>
             </div>
 
@@ -388,7 +427,14 @@ export default function HomePage() {
                 How Call &amp; WhatsApp Booking Works
               </h2>
               <p className="text-xs sm:text-base text-slate-600">
-                No confusing portals—just tell us what you need and get instant confirmation.
+                Call or WhatsApp{' '}
+                <a
+                  href={siteConfig.contact.phoneHref}
+                  className="font-black text-base sm:text-xl text-brand-navy underline decoration-brand-orange decoration-2 underline-offset-4 tabular-nums"
+                >
+                  {siteConfig.contact.phoneDisplay}
+                </a>{' '}
+                and get instant confirmation.
               </p>
             </div>
 
@@ -470,14 +516,21 @@ export default function HomePage() {
                   ))}
                 </ul>
 
-                <div className="pt-2 border-t border-slate-800 flex flex-col sm:flex-row gap-2.5">
+                <div className="pt-3 border-t border-slate-800 space-y-2.5">
+                  <a
+                    href={siteConfig.contact.phoneHref}
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-brand-navy font-black text-base sm:text-lg tabular-nums transition-colors"
+                  >
+                    <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-brand-orange shrink-0" />
+                    <span>Call {siteConfig.contact.phoneDisplay}</span>
+                  </a>
                   <a
                     href={buildWhatsAppUrl(
                       `Hello ${siteConfig.brand.name}, please confirm availability for my booking / pin code.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Check Availability on WhatsApp</span>
@@ -568,6 +621,25 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+
+            {/* Direct Call Banner below Reviews */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
+              <div className="text-center sm:text-left">
+                <p className="text-xs font-bold uppercase tracking-wider text-brand-orange">
+                  Need Immediate Booking?
+                </p>
+                <p className="text-sm sm:text-lg font-extrabold text-brand-navy">
+                  Call our booking desk directly right now
+                </p>
+              </div>
+              <a
+                href={siteConfig.contact.phoneHref}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-black text-base sm:text-xl tabular-nums shadow transition-colors"
+              >
+                <Phone className="w-5 h-5 text-brand-orange shrink-0" />
+                <span>{siteConfig.contact.phoneDisplay}</span>
+              </a>
+            </div>
           </div>
         </section>
 
@@ -607,6 +679,22 @@ export default function HomePage() {
                     urgent courier pickup? Reach our booking desk directly.
                   </p>
 
+                  {/* Huge Highlighted Phone Box */}
+                  <a
+                    href={siteConfig.contact.phoneHref}
+                    className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/10 border border-orange-400/50 hover:bg-white/15 transition-colors"
+                  >
+                    <Phone className="w-6 h-6 sm:w-7 sm:h-7 text-brand-orange shrink-0" />
+                    <div>
+                      <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-orange-300">
+                        Direct Call &amp; WhatsApp Number
+                      </span>
+                      <span className="block text-2xl sm:text-4xl font-black text-white tracking-wide tabular-nums">
+                        {siteConfig.contact.phoneDisplay}
+                      </span>
+                    </div>
+                  </a>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm text-slate-200">
                     <div className="flex items-start gap-2">
                       <MapPin className="w-4 h-4 text-brand-orange shrink-0 mt-0.5" />
@@ -628,22 +716,22 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3.5">
+                <div className="lg:col-span-5 grid grid-cols-1 gap-3">
+                  <a
+                    href={siteConfig.contact.phoneHref}
+                    className="w-full py-4 px-5 rounded-2xl bg-white hover:bg-slate-100 text-brand-navy font-black text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-lg transition-all tabular-nums"
+                  >
+                    <Phone className="w-5 h-5 sm:w-6 sm:h-6 text-brand-orange shrink-0" />
+                    <span>{siteConfig.contact.phoneDisplay}</span>
+                  </a>
                   <a
                     href={buildWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3 sm:py-4 px-3 sm:px-6 rounded-xl sm:rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-base flex items-center justify-center gap-2 shadow-lg transition-all"
+                    className="w-full py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-lg flex items-center justify-center gap-2.5 shadow-lg transition-all tabular-nums"
                   >
-                    <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-                    <span>WhatsApp</span>
-                  </a>
-                  <a
-                    href={siteConfig.contact.phoneHref}
-                    className="w-full py-3 sm:py-4 px-3 sm:px-6 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-100 text-brand-navy font-extrabold text-xs sm:text-base flex items-center justify-center gap-2 shadow-lg transition-all"
-                  >
-                    <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-brand-orange shrink-0" />
-                    <span className="truncate">{siteConfig.contact.phoneDisplay}</span>
+                    <MessageCircle className="w-5 h-5 shrink-0" />
+                    <span>WhatsApp {siteConfig.contact.phoneDisplay}</span>
                   </a>
                 </div>
               </div>
@@ -656,10 +744,21 @@ export default function HomePage() {
           FOOTER
           ================================================================= */}
       <footer className="bg-[#060B19] text-slate-400 border-t border-slate-800/80 py-5 sm:py-8 px-4">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs text-center sm:text-left">
-          <p>
-            © {new Date().getFullYear()} <strong className="text-white">{siteConfig.brand.name}</strong>. All rights reserved.
-          </p>
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-center sm:text-left">
+          <div className="space-y-1">
+            <p>
+              © {new Date().getFullYear()} <strong className="text-white">{siteConfig.brand.name}</strong>. All rights reserved.
+            </p>
+            <p>
+              Booking Helpline:{' '}
+              <a
+                href={siteConfig.contact.phoneHref}
+                className="text-white font-extrabold text-sm sm:text-base hover:text-brand-orange tabular-nums"
+              >
+                {siteConfig.contact.phoneDisplay}
+              </a>
+            </p>
+          </div>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
             <a href="#lodge-booking" className="hover:text-white transition-colors">
               Lodge Booking

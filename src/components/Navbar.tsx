@@ -17,26 +17,21 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top Announcement / Quick Contact Strip */}
-      <div className="bg-brand-navy text-slate-200 text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      {/* Top Announcement / Prominent Helpline Strip */}
+      <div className="bg-brand-navy text-slate-200 text-xs py-2 px-3 sm:px-4 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="inline-flex items-center gap-1 truncate">
-              <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-orange shrink-0" />
-              <span className="truncate sm:hidden">Open Daily: 7 AM – 11 PM</span>
+            <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs">
+              <Clock className="w-3.5 h-3.5 text-brand-orange shrink-0" />
+              <span className="sm:hidden">Open Daily: 7 AM – 11 PM</span>
               <span className="hidden sm:inline">{siteConfig.contact.hours}</span>
-            </span>
-            <span className="hidden md:inline text-slate-500">|</span>
-            <span className="hidden md:inline text-emerald-400 font-semibold">
-              Lodge • Bus • Airport • Tickets &amp; Courier On Call
             </span>
           </div>
           <a
             href={siteConfig.contact.phoneHref}
-            className="inline-flex items-center gap-1 font-semibold text-white hover:text-brand-orange transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 bg-brand-orange/20 border border-brand-orange/50 px-2.5 py-1 rounded-full font-extrabold text-sm sm:text-base text-white hover:bg-brand-orange transition-colors tabular-nums shrink-0"
           >
-            <Phone className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-orange" />
-            <span className="hidden sm:inline">Booking Call: </span>
+            <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orange shrink-0" />
             <span>{siteConfig.contact.phoneDisplay}</span>
           </a>
         </div>
@@ -62,7 +57,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6">
+          <nav className="hidden xl:flex items-center gap-5">
             {navLinks.map((item) => (
               <a
                 key={item.href}
@@ -78,16 +73,16 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <a
               href={siteConfig.contact.phoneHref}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-brand-navy font-bold text-xs transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border-2 border-brand-navy bg-white hover:bg-slate-50 text-brand-navy font-extrabold text-sm lg:text-base tabular-nums transition-all"
             >
-              <Phone className="w-4 h-4 text-brand-orange" />
-              <span>Call Now</span>
+              <Phone className="w-4 h-4 text-brand-orange shrink-0" />
+              <span>{siteConfig.contact.phoneDisplay}</span>
             </a>
             <a
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-all"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp</span>
@@ -120,22 +115,22 @@ export default function Navbar() {
                 </a>
               ))}
             </div>
-            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+            <div className="grid grid-cols-1 gap-2 pt-2 border-t border-slate-100">
               <a
                 href={siteConfig.contact.phoneHref}
-                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-slate-300 font-bold text-xs text-brand-navy"
+                className="flex items-center justify-center gap-2 py-3 rounded-xl bg-brand-navy text-white font-extrabold text-base tabular-nums"
               >
                 <Phone className="w-4 h-4 text-brand-orange" />
-                Call Now
+                <span>Call {siteConfig.contact.phoneDisplay}</span>
               </a>
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs"
+                className="flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm"
               >
                 <MessageCircle className="w-4 h-4" />
-                WhatsApp
+                <span>WhatsApp {siteConfig.contact.phoneDisplay}</span>
               </a>
             </div>
           </div>

@@ -138,19 +138,20 @@ export default function QuickBookingForm() {
           <ArrowRight className="w-4 h-4" />
         </button>
 
-        <div className="flex items-center justify-between gap-2 pt-0.5 text-[11px] text-slate-500">
-          <span className="inline-flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span>Instant confirm</span>
+        {/* Prominent Direct Call Box inside Form */}
+        <a
+          href={siteConfig.contact.phoneHref}
+          className="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-orange-50 border border-slate-200 hover:border-orange-300 flex items-center justify-between gap-2 transition-colors"
+        >
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>Or Call Direct:</span>
           </span>
-          <a
-            href={siteConfig.contact.phoneHref}
-            className="inline-flex items-center gap-1 font-bold text-brand-navy hover:text-brand-orange"
-          >
-            <Phone className="w-3 h-3 shrink-0" />
+          <span className="inline-flex items-center gap-1.5 font-black text-base sm:text-lg text-brand-navy tabular-nums">
+            <Phone className="w-4 h-4 text-brand-orange shrink-0" />
             <span>{siteConfig.contact.phoneDisplay}</span>
-          </a>
-        </div>
+          </span>
+        </a>
       </form>
     </div>
   );
