@@ -22,7 +22,11 @@ import Navbar from '@/components/Navbar';
 import QuickBookingForm from '@/components/QuickBookingForm';
 import FaqSection from '@/components/FaqSection';
 import FloatingContactBar from '@/components/FloatingContactBar';
-import { siteConfig, buildWhatsAppUrl, ServiceItem } from '@/data/siteConfig';
+import ScrollReveal from '@/components/ScrollReveal';
+import { siteConfig, ServiceItem } from '@/data/siteConfig';
+import { getContactData } from '@/lib/contactStore';
+
+export const dynamic = 'force-dynamic';
 
 function ServiceIcon({ name }: { name: ServiceItem['iconName'] }) {
   switch (name) {
@@ -41,23 +45,29 @@ function ServiceIcon({ name }: { name: ServiceItem['iconName'] }) {
   }
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const contact = await getContactData();
+  const buildWa = (msg?: string) =>
+    `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
+      msg || contact.defaultWhatsappMessage
+    )}`;
+
   return (
     <div className="min-h-screen flex flex-col pb-16 md:pb-0">
-      <Navbar />
+      <Navbar contact={contact} />
 
       <main className="flex-1">
         {/* =================================================================
             HERO SECTION
             ================================================================= */}
         <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy via-brand-slate to-[#0F172A] text-white">
-          <div className="absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-brand-orange/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-brand-orange/20 rounded-full blur-3xl pointer-events-none animate-glow-drift" />
+          <div className="absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none animate-glow-drift" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-12 lg:py-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center">
               {/* Hero Left Content */}
-              <div className="lg:col-span-7 space-y-3.5 sm:space-y-5">
+              <div className="lg:col-span-7 space-y-3.5 sm:space-y-5 animate-fade-up">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-[11px] sm:text-xs font-bold text-orange-300">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   <span>Lodge • Bus • Airport • Tickets &amp; Express Courier</span>
@@ -80,8 +90,8 @@ export default function HomePage() {
 
                 {/* Prominent Large Phone Number Callout in Hero */}
                 <a
-                  href={siteConfig.contact.phoneHref}
-                  className="inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-orange-400/50 backdrop-blur-md transition-all"
+                  href={contact.phoneHref}
+                  className="inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-orange-400/50 backdrop-blur-md transition-all hover:-translate-y-0.5 animate-soft-ring"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-orange flex items-center justify-center text-white shrink-0 shadow">
@@ -92,7 +102,7 @@ export default function HomePage() {
                         24/7 Direct Booking Helpline (Tap to Call)
                       </span>
                       <span className="block text-xl sm:text-3xl font-black text-white tracking-wide tabular-nums">
-                        {siteConfig.contact.phoneDisplay}
+                        {contact.phoneDisplay}
                       </span>
                     </div>
                   </div>
@@ -102,21 +112,21 @@ export default function HomePage() {
                 {/* Primary Hero Action Buttons */}
                 <div className="grid grid-cols-1 sm:flex sm:flex-row gap-2.5 sm:gap-3.5 pt-0.5">
                   <a
-                    href={buildWhatsAppUrl()}
+                    href={buildWa()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-xl sm:rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-950/30 transition-all active:scale-[0.98]"
+                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-xl sm:rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-950/30 transition-all hover:-translate-y-0.5 active:scale-[0.98]"
                   >
                     <MessageCircle className="w-5 h-5 shrink-0" />
-                    <span>WhatsApp {siteConfig.contact.phoneDisplay}</span>
+                    <span>WhatsApp {contact.phoneDisplay}</span>
                   </a>
 
                   <a
-                    href={siteConfig.contact.phoneHref}
-                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-100 text-brand-navy font-black text-sm sm:text-lg shadow-lg transition-all active:scale-[0.98] tabular-nums"
+                    href={contact.phoneHref}
+                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-100 text-brand-navy font-black text-sm sm:text-lg shadow-lg transition-all hover:-translate-y-0.5 active:scale-[0.98] tabular-nums"
                   >
                     <Phone className="w-5 h-5 text-brand-orange shrink-0" />
-                    <span>Call {siteConfig.contact.phoneDisplay}</span>
+                    <span>Call {contact.phoneDisplay}</span>
                   </a>
                 </div>
 
@@ -139,7 +149,7 @@ export default function HomePage() {
 
               {/* Hero Right Quick Booking Card */}
               <div className="lg:col-span-5">
-                <QuickBookingForm />
+                <QuickBookingForm contact={contact} />
               </div>
             </div>
           </div>
@@ -149,10 +159,13 @@ export default function HomePage() {
             STATS TRUST BAR
             ================================================================= */}
         <section className="bg-slate-50 border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-7">
+          <ScrollReveal className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-7">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 text-center">
               {siteConfig.stats.map((stat) => (
-                <div key={stat.label} className="bg-white sm:bg-transparent rounded-xl py-2.5 px-2 sm:p-0 border border-slate-200/70 sm:border-0">
+                <div
+                  key={stat.label}
+                  className="bg-white sm:bg-transparent rounded-xl py-2.5 px-2 sm:p-0 border border-slate-200/70 sm:border-0 transition-transform duration-300 hover:-translate-y-0.5"
+                >
                   <p className="text-lg sm:text-3xl font-extrabold text-brand-navy tracking-tight">
                     {stat.value}
                   </p>
@@ -160,25 +173,25 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-          </div>
+          </ScrollReveal>
         </section>
 
         {/* =================================================================
             FEATURED LODGE BOOKING SPOTLIGHT (IMPORTANT)
             ================================================================= */}
         <section id="lodge-booking" className="scroll-mt-16 py-6 sm:py-12 lg:py-16 bg-white border-b border-slate-100">
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <ScrollReveal className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div className="bg-gradient-to-br from-orange-50/70 via-white to-slate-50 rounded-2xl sm:rounded-3xl border border-orange-200/80 p-4 sm:p-8 lg:p-10 shadow-md sm:shadow-lg">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-10 items-center">
                 {/* Lodge Feature Image */}
                 <div className="lg:col-span-6">
-                  <div className="relative aspect-[16/10] w-full rounded-xl sm:rounded-2xl overflow-hidden shadow-lg border border-slate-200">
+                  <div className="relative aspect-[16/10] w-full rounded-xl sm:rounded-2xl overflow-hidden shadow-lg border border-slate-200 group">
                     <Image
                       src={siteConfig.lodgeSpotlight.image}
                       alt="Lodge and Stay Booking Lounge Reception"
                       fill
                       priority
-                      className="object-cover"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute top-2.5 left-2.5 bg-brand-navy/90 backdrop-blur-sm text-white text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow">
                       <BedDouble className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-orange" />
@@ -220,8 +233,8 @@ export default function HomePage() {
 
                   {/* Large Phone Highlight for Lodge Booking */}
                   <a
-                    href={siteConfig.contact.phoneHref}
-                    className="flex items-center justify-between gap-3 p-3 sm:p-3.5 rounded-xl bg-brand-navy text-white hover:bg-slate-800 transition-colors shadow"
+                    href={contact.phoneHref}
+                    className="flex items-center justify-between gap-3 p-3 sm:p-3.5 rounded-xl bg-brand-navy text-white hover:bg-slate-800 transition-all hover:-translate-y-0.5 shadow"
                   >
                     <div className="flex items-center gap-2.5">
                       <Phone className="w-5 h-5 text-brand-orange shrink-0" />
@@ -230,7 +243,7 @@ export default function HomePage() {
                           Lodge Booking Call Number
                         </span>
                         <span className="block text-lg sm:text-2xl font-black tracking-wide tabular-nums">
-                          {siteConfig.contact.phoneDisplay}
+                          {contact.phoneDisplay}
                         </span>
                       </div>
                     </div>
@@ -241,12 +254,12 @@ export default function HomePage() {
 
                   <div className="grid grid-cols-1 sm:flex sm:flex-row gap-2.5 pt-0.5">
                     <a
-                      href={buildWhatsAppUrl(
+                      href={buildWa(
                         `Hello ${siteConfig.brand.name}! I want to book a Lodge Room. Please share available rooms and tariff.`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="sm:flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition-all"
+                      className="sm:flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition-all hover:-translate-y-0.5"
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" />
                       <span>Book Lodge on WhatsApp</span>
@@ -255,7 +268,7 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </section>
 
         {/* =================================================================
@@ -263,7 +276,7 @@ export default function HomePage() {
             ================================================================= */}
         <section id="services" className="scroll-mt-16 py-6 sm:py-12 lg:py-16 bg-white">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5 sm:space-y-10">
-            <div className="text-center max-w-2xl mx-auto space-y-2">
+            <ScrollReveal className="text-center max-w-2xl mx-auto space-y-2">
               <span className="inline-block text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-brand-orange bg-orange-50 px-2.5 py-1 rounded-full border border-orange-200">
                 Complete Booking &amp; Delivery Services
               </span>
@@ -273,96 +286,97 @@ export default function HomePage() {
               <p className="text-xs sm:text-base text-slate-600">
                 Call directly on{' '}
                 <a
-                  href={siteConfig.contact.phoneHref}
+                  href={contact.phoneHref}
                   className="font-black text-base sm:text-xl text-brand-navy underline decoration-brand-orange decoration-2 underline-offset-4 tabular-nums"
                 >
-                  {siteConfig.contact.phoneDisplay}
+                  {contact.phoneDisplay}
                 </a>{' '}
                 for Lodge, Bus, Airport, Ticket bookings &amp; Doorstep Courier.
               </p>
-            </div>
+            </ScrollReveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              {siteConfig.services.map((service) => (
-                <div
-                  key={service.id}
-                  className={`bg-white rounded-2xl sm:rounded-3xl border overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all ${
-                    service.featured
-                      ? 'border-brand-orange/70 ring-2 ring-orange-100'
-                      : 'border-slate-200/90 hover:border-orange-200'
-                  }`}
-                >
-                  <div>
-                    {/* Service Image Header */}
-                    <div className="relative aspect-[16/9] w-full bg-slate-100 overflow-hidden">
-                      <Image
-                        src={service.image}
-                        alt={service.title}
-                        fill
-                        className="object-cover"
-                      />
-                      <span className="absolute top-2.5 right-2.5 text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 sm:py-1 rounded-full bg-white/95 text-brand-navy shadow-sm">
-                        {service.eta}
-                      </span>
-                      {service.featured && (
-                        <span className="absolute top-2.5 left-2.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 sm:py-1 rounded-full bg-brand-orange text-white shadow-sm">
-                          Most Popular
+              {siteConfig.services.map((service, idx) => (
+                <ScrollReveal key={service.id} delayMs={(idx % 3) * 70}>
+                  <div
+                    className={`h-full bg-white rounded-2xl sm:rounded-3xl border overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group ${
+                      service.featured
+                        ? 'border-brand-orange/70 ring-2 ring-orange-100'
+                        : 'border-slate-200/90 hover:border-orange-200'
+                    }`}
+                  >
+                    <div>
+                      {/* Service Image Header */}
+                      <div className="relative aspect-[16/9] w-full bg-slate-100 overflow-hidden">
+                        <Image
+                          src={service.image}
+                          alt={service.title}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <span className="absolute top-2.5 right-2.5 text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 sm:py-1 rounded-full bg-white/95 text-brand-navy shadow-sm">
+                          {service.eta}
                         </span>
-                      )}
-                    </div>
-
-                    {/* Service Body */}
-                    <div className="p-4 sm:p-6 space-y-2.5 sm:space-y-3.5">
-                      <div className="flex items-center gap-2.5 sm:gap-3">
-                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center shrink-0">
-                          <ServiceIcon name={service.iconName} />
-                        </div>
-                        <div>
-                          <h3 className="text-base sm:text-lg font-extrabold text-brand-navy leading-tight">
-                            {service.title}
-                          </h3>
-                          <p className="text-[11px] sm:text-xs font-bold text-brand-orange">{service.subtitle}</p>
-                        </div>
+                        {service.featured && (
+                          <span className="absolute top-2.5 left-2.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 sm:py-1 rounded-full bg-brand-orange text-white shadow-sm">
+                            Most Popular
+                          </span>
+                        )}
                       </div>
 
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{service.description}</p>
+                      {/* Service Body */}
+                      <div className="p-4 sm:p-6 space-y-2.5 sm:space-y-3.5">
+                        <div className="flex items-center gap-2.5 sm:gap-3">
+                          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center shrink-0">
+                            <ServiceIcon name={service.iconName} />
+                          </div>
+                          <div>
+                            <h3 className="text-base sm:text-lg font-extrabold text-brand-navy leading-tight">
+                              {service.title}
+                            </h3>
+                            <p className="text-[11px] sm:text-xs font-bold text-brand-orange">{service.subtitle}</p>
+                          </div>
+                        </div>
 
-                      <ul className="space-y-1.5 pt-0.5">
-                        {service.highlights.map((point) => (
-                          <li
-                            key={point}
-                            className="flex items-center gap-2 text-xs font-semibold text-slate-700"
-                          >
-                            <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" />
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{service.description}</p>
+
+                        <ul className="space-y-1.5 pt-0.5">
+                          {service.highlights.map((point) => (
+                            <li
+                              key={point}
+                              className="flex items-center gap-2 text-xs font-semibold text-slate-700"
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Card Footer CTAs with Clear Big Number */}
+                    <div className="px-4 pb-4 sm:px-6 sm:pb-6 pt-3 border-t border-slate-100 space-y-2">
+                      <a
+                        href={contact.phoneHref}
+                        className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-black text-sm sm:text-base tabular-nums transition-colors shadow-sm"
+                      >
+                        <Phone className="w-4 h-4 text-brand-orange shrink-0" />
+                        <span>Call {contact.phoneDisplay}</span>
+                      </a>
+                      <a
+                        href={buildWa(
+                          `Hello ${siteConfig.brand.name}, I want to enquire about "${service.title}".`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm transition-colors"
+                      >
+                        <MessageCircle className="w-4 h-4 shrink-0" />
+                        <span>Book on WhatsApp</span>
+                      </a>
                     </div>
                   </div>
-
-                  {/* Card Footer CTAs with Clear Big Number */}
-                  <div className="px-4 pb-4 sm:px-6 sm:pb-6 pt-3 border-t border-slate-100 space-y-2">
-                    <a
-                      href={siteConfig.contact.phoneHref}
-                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-black text-sm sm:text-base tabular-nums transition-colors shadow-sm"
-                    >
-                      <Phone className="w-4 h-4 text-brand-orange shrink-0" />
-                      <span>Call {siteConfig.contact.phoneDisplay}</span>
-                    </a>
-                    <a
-                      href={buildWhatsAppUrl(
-                        `Hello ${siteConfig.brand.name}, I want to enquire about "${service.title}".`
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm transition-colors"
-                    >
-                      <MessageCircle className="w-4 h-4 shrink-0" />
-                      <span>Book on WhatsApp</span>
-                    </a>
-                  </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -372,7 +386,7 @@ export default function HomePage() {
             SUPPORT DESK & OPERATIONS GALLERY
             ================================================================= */}
         <section className="py-6 sm:py-12 lg:py-16 bg-slate-50 border-y border-slate-200/80">
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5 sm:space-y-8">
+          <ScrollReveal className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5 sm:space-y-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
               <div className="space-y-1.5 max-w-2xl">
                 <span className="inline-block text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
@@ -387,11 +401,11 @@ export default function HomePage() {
                 </p>
               </div>
               <a
-                href={siteConfig.contact.phoneHref}
-                className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-brand-navy hover:bg-slate-800 text-white font-black text-sm sm:text-lg shadow-md tabular-nums shrink-0"
+                href={contact.phoneHref}
+                className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-brand-navy hover:bg-slate-800 text-white font-black text-sm sm:text-lg shadow-md tabular-nums shrink-0 transition-transform hover:-translate-y-0.5"
               >
                 <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-brand-orange shrink-0" />
-                <span>Call {siteConfig.contact.phoneDisplay}</span>
+                <span>Call {contact.phoneDisplay}</span>
               </a>
             </div>
 
@@ -399,10 +413,15 @@ export default function HomePage() {
               {siteConfig.galleryImages.map((item) => (
                 <div
                   key={item.title}
-                  className="bg-white rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all"
+                  className="bg-white rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all group"
                 >
-                  <div className="relative aspect-[4/3] w-full">
-                    <Image src={item.src} alt={item.title} fill className="object-cover" />
+                  <div className="relative aspect-[4/3] w-full overflow-hidden">
+                    <Image
+                      src={item.src}
+                      alt={item.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
                   </div>
                   <div className="p-2.5 sm:p-4 space-y-0.5 sm:space-y-1">
                     <h3 className="text-xs sm:text-sm font-extrabold text-brand-navy leading-snug">{item.title}</h3>
@@ -411,14 +430,14 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-          </div>
+          </ScrollReveal>
         </section>
 
         {/* =================================================================
             HOW IT WORKS (3 STEPS)
             ================================================================= */}
         <section id="how-it-works" className="scroll-mt-16 py-6 sm:py-12 lg:py-16 bg-white border-b border-slate-200/80">
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5 sm:space-y-10">
+          <ScrollReveal className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5 sm:space-y-10">
             <div className="text-center max-w-2xl mx-auto space-y-1.5 sm:space-y-2.5">
               <span className="inline-block text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-brand-orange bg-orange-50 px-2.5 py-1 rounded-full border border-orange-200">
                 Simple 3-Step Process
@@ -429,10 +448,10 @@ export default function HomePage() {
               <p className="text-xs sm:text-base text-slate-600">
                 Call or WhatsApp{' '}
                 <a
-                  href={siteConfig.contact.phoneHref}
+                  href={contact.phoneHref}
                   className="font-black text-base sm:text-xl text-brand-navy underline decoration-brand-orange decoration-2 underline-offset-4 tabular-nums"
                 >
-                  {siteConfig.contact.phoneDisplay}
+                  {contact.phoneDisplay}
                 </a>{' '}
                 and get instant confirmation.
               </p>
@@ -442,7 +461,7 @@ export default function HomePage() {
               {siteConfig.workflowSteps.map((item) => (
                 <div
                   key={item.step}
-                  className="bg-slate-50 rounded-2xl sm:rounded-3xl border border-slate-200 p-4 sm:p-7 space-y-2 sm:space-y-3.5 shadow-sm"
+                  className="bg-slate-50 rounded-2xl sm:rounded-3xl border border-slate-200 p-4 sm:p-7 space-y-2 sm:space-y-3.5 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300"
                 >
                   <div className="flex items-center gap-3 md:block md:space-y-3">
                     <span className="inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-brand-navy text-white font-extrabold text-xs sm:text-sm shrink-0">
@@ -454,14 +473,14 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-          </div>
+          </ScrollReveal>
         </section>
 
         {/* =================================================================
             WHY CHOOSE US & COVERAGE
             ================================================================= */}
         <section id="coverage" className="scroll-mt-16 py-6 sm:py-12 lg:py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <ScrollReveal className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-start">
               {/* Left: Why Choose Us */}
               <div className="lg:col-span-7 space-y-3.5 sm:space-y-5">
@@ -478,7 +497,7 @@ export default function HomePage() {
                   {siteConfig.whyChooseUs.map((feature) => (
                     <div
                       key={feature.title}
-                      className="p-3.5 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5"
+                      className="p-3.5 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5 hover:border-orange-200 transition-colors"
                     >
                       <div className="flex items-center gap-2 text-brand-navy font-extrabold text-xs sm:text-sm">
                         <Award className="w-4 h-4 text-brand-orange shrink-0" />
@@ -518,14 +537,14 @@ export default function HomePage() {
 
                 <div className="pt-3 border-t border-slate-800 space-y-2.5">
                   <a
-                    href={siteConfig.contact.phoneHref}
+                    href={contact.phoneHref}
                     className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-brand-navy font-black text-base sm:text-lg tabular-nums transition-colors"
                   >
                     <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-brand-orange shrink-0" />
-                    <span>Call {siteConfig.contact.phoneDisplay}</span>
+                    <span>Call {contact.phoneDisplay}</span>
                   </a>
                   <a
-                    href={buildWhatsAppUrl(
+                    href={buildWa(
                       `Hello ${siteConfig.brand.name}, please confirm availability for my booking / pin code.`
                     )}
                     target="_blank"
@@ -538,14 +557,14 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </section>
 
         {/* =================================================================
             CUSTOMER REVIEWS SECTION
             ================================================================= */}
         <section id="reviews" className="scroll-mt-16 py-6 sm:py-12 lg:py-16 bg-slate-50 border-y border-slate-200/80">
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5 sm:space-y-10">
+          <ScrollReveal className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5 sm:space-y-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
               <div className="space-y-1.5 max-w-2xl">
                 <span className="inline-block text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-brand-orange">
@@ -577,7 +596,7 @@ export default function HomePage() {
               {siteConfig.reviews.map((review) => (
                 <div
                   key={review.id}
-                  className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-4 sm:p-6 flex flex-col justify-between space-y-3 sm:space-y-4 shadow-sm"
+                  className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-4 sm:p-6 flex flex-col justify-between space-y-3 sm:space-y-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
@@ -633,21 +652,21 @@ export default function HomePage() {
                 </p>
               </div>
               <a
-                href={siteConfig.contact.phoneHref}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-black text-base sm:text-xl tabular-nums shadow transition-colors"
+                href={contact.phoneHref}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-black text-base sm:text-xl tabular-nums shadow transition-all hover:-translate-y-0.5"
               >
                 <Phone className="w-5 h-5 text-brand-orange shrink-0" />
-                <span>{siteConfig.contact.phoneDisplay}</span>
+                <span>{contact.phoneDisplay}</span>
               </a>
             </div>
-          </div>
+          </ScrollReveal>
         </section>
 
         {/* =================================================================
             FAQS SECTION
             ================================================================= */}
         <section className="py-6 sm:py-12 lg:py-16 bg-white">
-          <div className="max-w-3xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-7">
+          <ScrollReveal className="max-w-3xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-7">
             <div className="text-center space-y-1">
               <span className="inline-block text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-brand-orange">
                 Common Questions
@@ -657,14 +676,14 @@ export default function HomePage() {
               </h2>
             </div>
             <FaqSection />
-          </div>
+          </ScrollReveal>
         </section>
 
         {/* =================================================================
             DIRECT CONTACT CTA SECTION
             ================================================================= */}
         <section id="contact" className="scroll-mt-16 py-6 sm:py-12 lg:py-16 bg-brand-navy text-white">
-          <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
+          <ScrollReveal className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
             <div className="bg-gradient-to-br from-brand-slate to-slate-900 border border-slate-700/80 rounded-2xl sm:rounded-3xl p-5 sm:p-10 lg:p-12 shadow-2xl">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
                 <div className="lg:col-span-7 space-y-3 sm:space-y-4">
@@ -681,7 +700,7 @@ export default function HomePage() {
 
                   {/* Huge Highlighted Phone Box */}
                   <a
-                    href={siteConfig.contact.phoneHref}
+                    href={contact.phoneHref}
                     className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/10 border border-orange-400/50 hover:bg-white/15 transition-colors"
                   >
                     <Phone className="w-6 h-6 sm:w-7 sm:h-7 text-brand-orange shrink-0" />
@@ -690,7 +709,7 @@ export default function HomePage() {
                         Direct Call &amp; WhatsApp Number
                       </span>
                       <span className="block text-2xl sm:text-4xl font-black text-white tracking-wide tabular-nums">
-                        {siteConfig.contact.phoneDisplay}
+                        {contact.phoneDisplay}
                       </span>
                     </div>
                   </a>
@@ -698,19 +717,19 @@ export default function HomePage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm text-slate-200">
                     <div className="flex items-start gap-2">
                       <MapPin className="w-4 h-4 text-brand-orange shrink-0 mt-0.5" />
-                      <span>{siteConfig.contact.address}</span>
+                      <span>{contact.address}</span>
                     </div>
                     <div className="flex items-start gap-2">
                       <Clock className="w-4 h-4 text-brand-orange shrink-0 mt-0.5" />
-                      <span>{siteConfig.contact.hours}</span>
+                      <span>{contact.hours}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Mail className="w-4 h-4 text-brand-orange shrink-0" />
                       <a
-                        href={`mailto:${siteConfig.contact.email}`}
+                        href={`mailto:${contact.email}`}
                         className="hover:text-white underline-offset-2 hover:underline"
                       >
-                        {siteConfig.contact.email}
+                        {contact.email}
                       </a>
                     </div>
                   </div>
@@ -718,30 +737,30 @@ export default function HomePage() {
 
                 <div className="lg:col-span-5 grid grid-cols-1 gap-3">
                   <a
-                    href={siteConfig.contact.phoneHref}
-                    className="w-full py-4 px-5 rounded-2xl bg-white hover:bg-slate-100 text-brand-navy font-black text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-lg transition-all tabular-nums"
+                    href={contact.phoneHref}
+                    className="w-full py-4 px-5 rounded-2xl bg-white hover:bg-slate-100 text-brand-navy font-black text-lg sm:text-2xl flex items-center justify-center gap-2.5 shadow-lg transition-all hover:-translate-y-0.5 tabular-nums"
                   >
                     <Phone className="w-5 h-5 sm:w-6 sm:h-6 text-brand-orange shrink-0" />
-                    <span>{siteConfig.contact.phoneDisplay}</span>
+                    <span>{contact.phoneDisplay}</span>
                   </a>
                   <a
-                    href={buildWhatsAppUrl()}
+                    href={buildWa()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-lg flex items-center justify-center gap-2.5 shadow-lg transition-all tabular-nums"
+                    className="w-full py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-lg flex items-center justify-center gap-2.5 shadow-lg transition-all hover:-translate-y-0.5 tabular-nums"
                   >
                     <MessageCircle className="w-5 h-5 shrink-0" />
-                    <span>WhatsApp {siteConfig.contact.phoneDisplay}</span>
+                    <span>WhatsApp {contact.phoneDisplay}</span>
                   </a>
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </section>
       </main>
 
       {/* =================================================================
-          FOOTER
+          FOOTER (No Admin Link on Frontend)
           ================================================================= */}
       <footer className="bg-[#060B19] text-slate-400 border-t border-slate-800/80 py-5 sm:py-8 px-4">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-center sm:text-left">
@@ -752,10 +771,10 @@ export default function HomePage() {
             <p>
               Booking Helpline:{' '}
               <a
-                href={siteConfig.contact.phoneHref}
+                href={contact.phoneHref}
                 className="text-white font-extrabold text-sm sm:text-base hover:text-brand-orange tabular-nums"
               >
-                {siteConfig.contact.phoneDisplay}
+                {contact.phoneDisplay}
               </a>
             </p>
           </div>
@@ -776,7 +795,7 @@ export default function HomePage() {
         </div>
       </footer>
 
-      <FloatingContactBar />
+      <FloatingContactBar contact={contact} />
     </div>
   );
 }

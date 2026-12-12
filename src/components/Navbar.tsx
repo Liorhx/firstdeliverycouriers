@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import { Phone, MessageCircle, Menu, X, PackageCheck, Clock } from 'lucide-react';
-import { siteConfig, buildWhatsAppUrl } from '@/data/siteConfig';
+import { siteConfig } from '@/data/siteConfig';
+import type { ContactData } from '@/lib/contactStore';
 
 const navLinks = [
   { label: 'Lodge Booking', href: '#lodge-booking' },
@@ -12,8 +13,11 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ contact }: { contact: ContactData }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const waHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
+    contact.defaultWhatsappMessage
+  )}`;
 
   return (
     <>
@@ -24,15 +28,15 @@ export default function Navbar() {
             <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs">
               <Clock className="w-3.5 h-3.5 text-brand-orange shrink-0" />
               <span className="sm:hidden">Open Daily: 7 AM – 11 PM</span>
-              <span className="hidden sm:inline">{siteConfig.contact.hours}</span>
+              <span className="hidden sm:inline">{contact.hours}</span>
             </span>
           </div>
           <a
-            href={siteConfig.contact.phoneHref}
+            href={contact.phoneHref}
             className="inline-flex items-center gap-1.5 bg-brand-orange/20 border border-brand-orange/50 px-2.5 py-1 rounded-full font-extrabold text-sm sm:text-base text-white hover:bg-brand-orange transition-colors tabular-nums shrink-0"
           >
             <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orange shrink-0" />
-            <span>{siteConfig.contact.phoneDisplay}</span>
+            <span>{contact.phoneDisplay}</span>
           </a>
         </div>
       </div>
@@ -72,14 +76,14 @@ export default function Navbar() {
           {/* Desktop Call & WhatsApp CTAs */}
           <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <a
-              href={siteConfig.contact.phoneHref}
+              href={contact.phoneHref}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border-2 border-brand-navy bg-white hover:bg-slate-50 text-brand-navy font-extrabold text-sm lg:text-base tabular-nums transition-all"
             >
               <Phone className="w-4 h-4 text-brand-orange shrink-0" />
-              <span>{siteConfig.contact.phoneDisplay}</span>
+              <span>{contact.phoneDisplay}</span>
             </a>
             <a
-              href={buildWhatsAppUrl()}
+              href={waHref}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-all"
@@ -117,20 +121,20 @@ export default function Navbar() {
             </div>
             <div className="grid grid-cols-1 gap-2 pt-2 border-t border-slate-100">
               <a
-                href={siteConfig.contact.phoneHref}
+                href={contact.phoneHref}
                 className="flex items-center justify-center gap-2 py-3 rounded-xl bg-brand-navy text-white font-extrabold text-base tabular-nums"
               >
                 <Phone className="w-4 h-4 text-brand-orange" />
-                <span>Call {siteConfig.contact.phoneDisplay}</span>
+                <span>Call {contact.phoneDisplay}</span>
               </a>
               <a
-                href={buildWhatsAppUrl()}
+                href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp {siteConfig.contact.phoneDisplay}</span>
+                <span>WhatsApp {contact.phoneDisplay}</span>
               </a>
             </div>
           </div>

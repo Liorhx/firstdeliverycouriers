@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import { MessageCircle, Phone, MapPin, Calendar, ArrowRight, ShieldCheck, Briefcase } from 'lucide-react';
-import { siteConfig, buildWhatsAppUrl } from '@/data/siteConfig';
+import { siteConfig } from '@/data/siteConfig';
+import type { ContactData } from '@/lib/contactStore';
 
 const serviceOptions = [
   'Lodge Booking',
@@ -12,7 +13,7 @@ const serviceOptions = [
   'Courier / Parcel Pickup',
 ];
 
-export default function QuickBookingForm() {
+export default function QuickBookingForm({ contact }: { contact: ContactData }) {
   const [serviceType, setServiceType] = useState(serviceOptions[0]);
   const [locationOrRoute, setLocationOrRoute] = useState('');
   const [dateOrPickup, setDateOrPickup] = useState('');
@@ -28,11 +29,12 @@ export default function QuickBookingForm() {
       `• Guests / Weight / Details: ${guestsOrDetails.trim() || 'Will confirm on call/chat'}`,
       `Please share availability and best rates.`,
     ];
-    window.open(buildWhatsAppUrl(lines.join('\n')), '_blank', 'noopener,noreferrer');
+    const url = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-4 sm:p-7 shadow-2xl text-slate-900">
+    <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-4 sm:p-7 shadow-2xl text-slate-900 animate-fade-up-delay-1">
       <div className="flex items-center justify-between gap-2 pb-3 sm:pb-4 border-b border-slate-100">
         <div>
           <span className="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-brand-orange">
@@ -42,7 +44,7 @@ export default function QuickBookingForm() {
             Book in 30 Seconds on WhatsApp
           </h2>
         </div>
-        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0 animate-float-gentle">
           <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
         </div>
       </div>
@@ -140,7 +142,7 @@ export default function QuickBookingForm() {
 
         {/* Prominent Direct Call Box inside Form */}
         <a
-          href={siteConfig.contact.phoneHref}
+          href={contact.phoneHref}
           className="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-orange-50 border border-slate-200 hover:border-orange-300 flex items-center justify-between gap-2 transition-colors"
         >
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700">
@@ -149,7 +151,7 @@ export default function QuickBookingForm() {
           </span>
           <span className="inline-flex items-center gap-1.5 font-black text-base sm:text-lg text-brand-navy tabular-nums">
             <Phone className="w-4 h-4 text-brand-orange shrink-0" />
-            <span>{siteConfig.contact.phoneDisplay}</span>
+            <span>{contact.phoneDisplay}</span>
           </span>
         </a>
       </form>
