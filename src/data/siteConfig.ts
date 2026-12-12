@@ -59,7 +59,7 @@ export const siteConfig = {
     subtitle: 'Clean AC / Non-AC Lodges, Family Rooms & Transit Stays Near Bus Stands, Stations & Airports',
     description:
       'Need a verified, safe, and budget-friendly lodge or room urgently? Just call or WhatsApp your check-in date, location, and guest count. We verify room availability in real time, share room photos & exact tariff upfront, and confirm your booking immediately.',
-    image: '/images/lodge-booking.png',
+    image: '/images/lodge-booking.jpg',
     highlights: [
       'AC, Non-AC, Single, Double & Family Lodge Rooms',
       'Verified Clean Rooms Near Bus Stands, Railway Stations & Airports',
@@ -80,7 +80,7 @@ export const siteConfig = {
         'Zero middleman confusion & verified check-in',
       ],
       eta: 'Instant Confirm',
-      image: '/images/lodge-booking.png',
+      image: '/images/lodge-booking.jpg',
       featured: true,
       iconName: 'bed',
     },
@@ -96,7 +96,7 @@ export const siteConfig = {
         'Instant boarding pass sent on WhatsApp',
       ],
       eta: '5 Min Ticket',
-      image: '/images/bus-booking.png',
+      image: '/images/bus-booking.jpg',
       iconName: 'bus',
     },
     {
@@ -111,7 +111,7 @@ export const siteConfig = {
         '24/7 flight timing & rescheduling support',
       ],
       eta: 'Priority Desk',
-      image: '/images/airport-booking.png',
+      image: '/images/airport-booking.jpg',
       iconName: 'plane',
     },
     {
@@ -126,7 +126,7 @@ export const siteConfig = {
         'Fast cancellation & date-change assistance',
       ],
       eta: 'Fast E-Ticket',
-      image: '/images/tickets-booking.png',
+      image: '/images/tickets-booking.jpg',
       iconName: 'ticket',
     },
     {
@@ -162,7 +162,7 @@ export const siteConfig = {
   ] as ServiceItem[],
   galleryImages: [
     {
-      src: '/images/lodge-booking.png',
+      src: '/images/lodge-booking.jpg',
       title: 'Lodge & Stay Booking Desk',
       caption: 'Clean, verified lodge rooms booked instantly over a call',
     },
