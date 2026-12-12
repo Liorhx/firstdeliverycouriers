@@ -11,18 +11,18 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.brand.name} | Fast Doorstep Courier, Same-Day & Pan-India Parcel Delivery`,
+  title: `${siteConfig.brand.name} | Lodge, Bus, Airport, Ticket Bookings & Courier`,
   description: siteConfig.brand.description,
   keywords: [
+    'lodge booking call',
+    'bus booking call',
+    'airport booking call',
+    'tickets booking call',
     'courier service',
-    'same day courier',
-    'doorstep parcel pickup',
-    'domestic courier india',
-    'document delivery',
     'first delivery couriers',
   ],
   openGraph: {
-    title: `${siteConfig.brand.name} | Fast & Reliable Doorstep Delivery`,
+    title: `${siteConfig.brand.name} | Lodge, Bus, Airport & Ticket Bookings on Call`,
     description: siteConfig.brand.description,
     type: 'website',
   },

@@ -5,9 +5,9 @@ import { Phone, MessageCircle, Menu, X, PackageCheck, Clock } from 'lucide-react
 import { siteConfig, buildWhatsAppUrl } from '@/data/siteConfig';
 
 const navLinks = [
-  { label: 'Services', href: '#services' },
+  { label: 'Lodge Booking', href: '#lodge-booking' },
+  { label: 'All Services', href: '#services' },
   { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Coverage', href: '#coverage' },
   { label: 'Reviews', href: '#reviews' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -27,7 +27,7 @@ export default function Navbar() {
             </span>
             <span className="hidden sm:inline text-slate-500">|</span>
             <span className="hidden sm:inline text-emerald-400 font-semibold">
-              30–60 Min Express Doorstep Pickup
+              Lodge • Bus • Airport • Tickets &amp; Courier On Call
             </span>
           </div>
           <a
@@ -35,7 +35,7 @@ export default function Navbar() {
             className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-brand-orange transition-colors"
           >
             <Phone className="w-3.5 h-3.5 text-brand-orange" />
-            <span>Direct Helpline: {siteConfig.contact.phoneDisplay}</span>
+            <span>Booking Call: {siteConfig.contact.phoneDisplay}</span>
           </a>
         </div>
       </div>
@@ -51,16 +51,16 @@ export default function Navbar() {
             <div className="leading-tight">
               <span className="block font-extrabold text-base sm:text-lg text-brand-navy tracking-tight">
                 {siteConfig.brand.shortName}
-                <span className="text-brand-orange"> Couriers</span>
+                <span className="text-brand-orange"> Travel &amp; Couriers</span>
               </span>
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                Fast • Safe • Doorstep
+                Lodge • Bus • Airport • Tickets • Parcel
               </span>
             </div>
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-7">
+          <nav className="hidden lg:flex items-center gap-6">
             {navLinks.map((item) => (
               <a
                 key={item.href}
