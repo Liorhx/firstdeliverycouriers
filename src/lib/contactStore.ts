@@ -35,6 +35,37 @@ function getDefaultContactData(): ContactData {
 }
 
 /**
+ * Resolves Upstash Redis / Vercel KV REST credentials across standard and custom Vercel prefixes.
+ */
+export function getKvCredentials(): { url: string; token: string } | null {
+  const directUrl =
+    process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '';
+  const directToken =
+    process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '';
+
+  if (directUrl && directToken) {
+    return { url: directUrl.replace(/\/$/, ''), token: directToken };
+  }
+
+  // Fallback: detect prefixed Vercel Marketplace Upstash vars (e.g. MYDB_KV_REST_API_URL)
+  for (const [key, value] of Object.entries(process.env)) {
+    if (!value) continue;
+    if (key.endsWith('_REST_API_URL')) {
+      const prefix = key.slice(0, -'_REST_API_URL'.length);
+      const token = process.env[`${prefix}_REST_API_TOKEN`];
+      if (token) return { url: value.replace(/\/$/, ''), token };
+    }
+    if (key.endsWith('_REDIS_REST_URL')) {
+      const prefix = key.slice(0, -'_REDIS_REST_URL'.length);
+      const token = process.env[`${prefix}_REDIS_REST_TOKEN`];
+      if (token) return { url: value.replace(/\/$/, ''), token };
+    }
+  }
+
+  return null;
+}
+
+/**
  * Formats phone number strictly as plain digits without '+91' or spaces (e.g. 1234567890).
  * WhatsApp wa.me links use 91 + 10 digits for reliable routing.
  */
@@ -89,40 +120,55 @@ function normalizeContactObject(parsed: Partial<ContactData>): ContactData {
 }
 
 async function readFromKv(): Promise<ContactData | null> {
-  const kvUrl = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const kvToken = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!kvUrl || !kvToken) return null;
+  const creds = getKvCredentials();
+  if (!creds) return null;
 
   try {
-    const res = await fetch(`${kvUrl.replace(/\/$/, '')}/get/${KV_KEY}`, {
-      headers: { Authorization: `Bearer ${kvToken}` },
+    const res = await fetch(creds.url, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${creds.token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(['GET', KV_KEY]),
       cache: 'no-store',
     });
     if (!res.ok) return null;
-    const json = (await res.json()) as { result?: string | null };
+    const json = (await res.json()) as { result?: unknown };
     if (!json.result) return null;
-    const parsed = JSON.parse(json.result) as Partial<ContactData>;
-    return normalizeContactObject(parsed);
+
+    let parsed: unknown = json.result;
+    if (typeof parsed === 'string') {
+      parsed = JSON.parse(parsed);
+    }
+    if (typeof parsed === 'string') {
+      parsed = JSON.parse(parsed);
+    }
+    if (!parsed || typeof parsed !== 'object') return null;
+
+    return normalizeContactObject(parsed as Partial<ContactData>);
   } catch {
     return null;
   }
 }
 
 async function writeToKv(data: ContactData): Promise<boolean> {
-  const kvUrl = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const kvToken = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!kvUrl || !kvToken) return false;
+  const creds = getKvCredentials();
+  if (!creds) return false;
 
   try {
-    const res = await fetch(`${kvUrl.replace(/\/$/, '')}/set/${KV_KEY}`, {
+    const res = await fetch(creds.url, {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${kvToken}`,
+        Authorization: `Bearer ${creds.token}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(JSON.stringify(data)),
+      body: JSON.stringify(['SET', KV_KEY, JSON.stringify(data)]),
+      cache: 'no-store',
     });
-    return res.ok;
+    if (!res.ok) return false;
+    const json = (await res.json()) as { result?: string; error?: string };
+    return json.result === 'OK';
   } catch {
     return false;
   }
@@ -172,7 +218,7 @@ async function writeToGitHub(data: ContactData): Promise<boolean> {
 }
 
 export async function getContactData(): Promise<ContactData> {
-  // 1. External persistent KV store (for serverless deployments)
+  // 1. External persistent KV store (Upstash / Vercel KV)
   const kvData = await readFromKv();
   if (kvData) return kvData;
 
@@ -223,7 +269,7 @@ export async function saveContactData(
 ): Promise<{ savedToDisk: boolean; persisted: 'kv' | 'github' | 'disk' | 'tmp' | 'memory' }> {
   global.__fdcContactCache = { data: next, updatedAt: Date.now() };
 
-  // 1. Try KV store if configured
+  // 1. Try Upstash / Vercel KV store if configured
   if (await writeToKv(next)) {
     return { savedToDisk: true, persisted: 'kv' };
   }
@@ -239,7 +285,7 @@ export async function saveContactData(
     await fs.writeFile(CONTACT_FILE_PATH, jsonText, 'utf-8');
     return { savedToDisk: true, persisted: 'disk' };
   } catch {
-    // 4. Fallback to OS tmpdir (writable on Vercel/AWS Lambda for active instance)
+    // 4. Fallback to OS tmpdir
     try {
       await fs.writeFile(TMP_CONTACT_FILE_PATH, jsonText, 'utf-8');
       return { savedToDisk: false, persisted: 'tmp' };

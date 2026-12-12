@@ -54,6 +54,7 @@ export default function AdminPage() {
   const [hoursInput, setHoursInput] = useState('');
   const [addressInput, setAddressInput] = useState('');
   const [whatsappMsgInput, setWhatsappMsgInput] = useState('');
+  const [kvConfigured, setKvConfigured] = useState<boolean | null>(null);
 
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState('');
@@ -74,6 +75,9 @@ export default function AdminPage() {
         setAddressInput(d.address);
         setWhatsappMsgInput(d.defaultWhatsappMessage);
         setSameAsPhone(cleanPhone === cleanWa);
+        if (typeof json.kvConfigured === 'boolean') {
+          setKvConfigured(json.kvConfigured);
+        }
       }
     } catch {
       // Ignore transient load error
@@ -296,9 +300,21 @@ export default function AdminPage() {
         {/* Header Bar */}
         <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 flex flex-wrap items-center justify-between gap-3 shadow-sm">
           <div>
-            <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-              Admin Authenticated
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                Admin Authenticated
+              </span>
+              {kvConfigured === true && (
+                <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">
+                  Upstash KV Connected
+                </span>
+              )}
+              {kvConfigured === false && (
+                <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+                  KV Not Connected Yet
+                </span>
+              )}
+            </div>
             <h1 className="text-lg sm:text-2xl font-extrabold text-brand-navy mt-1">
               Manage Website Phone &amp; Contact
             </h1>

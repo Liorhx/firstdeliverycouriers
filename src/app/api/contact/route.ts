@@ -1,13 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { isAdminAuthenticated } from '@/lib/adminAuth';
-import { formatPhoneFields, getContactData, saveContactData } from '@/lib/contactStore';
+import {
+  formatPhoneFields,
+  getContactData,
+  getKvCredentials,
+  saveContactData,
+} from '@/lib/contactStore';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const data = await getContactData();
-  return NextResponse.json({ success: true, data });
+  const kvConfigured = Boolean(getKvCredentials());
+  return NextResponse.json({ success: true, kvConfigured, data });
 }
 
 async function handleUpdate(request: NextRequest) {
