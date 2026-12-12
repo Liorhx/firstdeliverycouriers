@@ -37,9 +37,9 @@ export const siteConfig = {
   },
   contact: {
     // Update phoneDisplay, phoneHref, and whatsappNumber with the client's exact number
-    phoneDisplay: '+91 82927 98681',
-    phoneHref: 'tel:+918292798681',
-    whatsappNumber: '918292798681', // Country code + number without '+' or spaces
+    phoneDisplay: '8292798682',
+    phoneHref: 'tel:8292798682',
+    whatsappNumber: '918292798682', // Country code + number without '+' or spaces
     defaultWhatsappMessage:
       'Hello! I want to enquire about Lodge / Bus / Airport / Ticket Booking or Courier Pickup.',
     email: 'support@firstdeliverycouriers.com',

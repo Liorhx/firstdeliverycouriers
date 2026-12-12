@@ -3,12 +3,14 @@ import { revalidatePath } from 'next/cache';
 import { isAdminAuthenticated } from '@/lib/adminAuth';
 import { formatPhoneFields, getContactData, saveContactData } from '@/lib/contactStore';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   const data = await getContactData();
   return NextResponse.json({ success: true, data });
 }
 
-export async function PUT(request: NextRequest) {
+async function handleUpdate(request: NextRequest) {
   if (!isAdminAuthenticated()) {
     return NextResponse.json(
       { success: false, error: 'Unauthorized. Please log in to admin first.' },
@@ -17,13 +19,14 @@ export async function PUT(request: NextRequest) {
   }
 
   try {
-    const body = await request.json();
+    const body = await request.json().catch(() => ({}));
     const current = await getContactData();
 
     const rawPhone = typeof body.phone === 'string' ? body.phone.trim() : '';
-    if (!rawPhone || rawPhone.replace(/\D/g, '').length < 7) {
+    const digitsOnly = rawPhone.replace(/\D/g, '');
+    if (!rawPhone || digitsOnly.length < 10) {
       return NextResponse.json(
-        { success: false, error: 'Please enter a valid phone number (at least 7 digits).' },
+        { success: false, error: 'Please enter a valid 10-digit phone number.' },
         { status: 400 }
       );
     }
@@ -49,16 +52,30 @@ export async function PUT(request: NextRequest) {
           : current.defaultWhatsappMessage,
     };
 
-    const { savedToDisk } = await saveContactData(updated);
-    revalidatePath('/');
+    const { savedToDisk, persisted } = await saveContactData(updated);
+
+    try {
+      revalidatePath('/');
+    } catch {
+      // Ignore revalidation errors in dynamic environments
+    }
 
     return NextResponse.json({
       success: true,
       savedToDisk,
+      persisted,
       data: updated,
     });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Failed to update contact details.';
     return NextResponse.json({ success: false, error: message }, { status: 500 });
   }
+}
+
+export async function POST(request: NextRequest) {
+  return handleUpdate(request);
+}
+
+export async function PUT(request: NextRequest) {
+  return handleUpdate(request);
 }

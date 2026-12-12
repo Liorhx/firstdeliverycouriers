@@ -31,12 +31,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const isHttps =
+      request.nextUrl.protocol === 'https:' ||
+      request.headers.get('x-forwarded-proto') === 'https';
+
     const token = createAdminToken();
     const response = NextResponse.json({ success: true });
     response.cookies.set(ADMIN_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
+      secure: isHttps,
       path: '/',
       maxAge: 60 * 60 * 12,
     });

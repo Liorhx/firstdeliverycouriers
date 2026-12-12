@@ -26,7 +26,7 @@ import ScrollReveal from '@/components/ScrollReveal';
 import { siteConfig, ServiceItem } from '@/data/siteConfig';
 import { getContactData } from '@/lib/contactStore';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 function ServiceIcon({ name }: { name: ServiceItem['iconName'] }) {
   switch (name) {

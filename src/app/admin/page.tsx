@@ -27,6 +27,16 @@ interface ContactState {
   hours: string;
 }
 
+function cleanTo10Digits(value: string): string {
+  let digits = value.replace(/\D/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) {
+    digits = digits.slice(2);
+  } else if (digits.length === 11 && digits.startsWith('0')) {
+    digits = digits.slice(1);
+  }
+  return digits;
+}
+
 export default function AdminPage() {
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
@@ -52,16 +62,18 @@ export default function AdminPage() {
   const loadContact = async () => {
     try {
       const res = await fetch('/api/contact', { cache: 'no-store' });
-      const json = await res.json();
+      const text = await res.text();
+      const json = JSON.parse(text);
       if (json.success && json.data) {
         const d: ContactState = json.data;
-        setPhoneInput(d.phoneDisplay);
-        setWhatsappInput(d.whatsappNumber);
+        const cleanPhone = cleanTo10Digits(d.phoneDisplay);
+        const cleanWa = cleanTo10Digits(d.whatsappNumber);
+        setPhoneInput(cleanPhone);
+        setWhatsappInput(cleanWa);
         setHoursInput(d.hours);
         setAddressInput(d.address);
         setWhatsappMsgInput(d.defaultWhatsappMessage);
-        const phoneDigits = d.phoneDisplay.replace(/\D/g, '');
-        setSameAsPhone(phoneDigits === d.whatsappNumber.replace(/\D/g, ''));
+        setSameAsPhone(cleanPhone === cleanWa);
       }
     } catch {
       // Ignore transient load error
@@ -97,7 +109,14 @@ export default function AdminPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password }),
       });
-      const json = await res.json();
+      const text = await res.text();
+      let json: { success?: boolean; error?: string } = {};
+      try {
+        json = JSON.parse(text);
+      } catch {
+        setLoginError(`Server returned unexpected response (${res.status}).`);
+        return;
+      }
 
       if (!res.ok || !json.success) {
         setLoginError(json.error || 'Incorrect password.');
@@ -120,38 +139,66 @@ export default function AdminPage() {
     setSaveMessage('');
     setSaveError('');
 
+    const cleanPhone = cleanTo10Digits(phoneInput);
+    if (cleanPhone.length < 10) {
+      setSaveError('Please enter a valid 10-digit number (e.g. 1234567890).');
+      setSaving(false);
+      return;
+    }
+
     try {
       const res = await fetch('/api/contact', {
-        method: 'PUT',
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          phone: phoneInput,
-          whatsapp: sameAsPhone ? phoneInput : whatsappInput,
+          phone: cleanPhone,
+          whatsapp: sameAsPhone ? cleanPhone : cleanTo10Digits(whatsappInput),
           hours: hoursInput,
           address: addressInput,
           defaultWhatsappMessage: whatsappMsgInput,
         }),
       });
 
-      const json = await res.json();
+      const text = await res.text();
+      let json: {
+        success?: boolean;
+        error?: string;
+        savedToDisk?: boolean;
+        persisted?: string;
+        data?: ContactState;
+      } = {};
+
+      try {
+        json = JSON.parse(text);
+      } catch {
+        setSaveError(
+          `Server returned unexpected response (HTTP ${res.status}). Check hosting configuration.`
+        );
+        return;
+      }
+
       if (!res.ok || !json.success) {
         setSaveError(json.error || 'Failed to update phone number.');
         if (res.status === 401) setAuthenticated(false);
         return;
       }
 
-      if (json.data) {
-        setPhoneInput(json.data.phoneDisplay);
-        setWhatsappInput(json.data.whatsappNumber);
+      const displayNumber = json.data?.phoneDisplay || cleanPhone;
+      setPhoneInput(displayNumber);
+      if (json.data?.whatsappNumber) {
+        setWhatsappInput(cleanTo10Digits(json.data.whatsappNumber));
       }
 
-      setSaveMessage(
-        json.savedToDisk
-          ? `Phone number updated to ${json.data.phoneDisplay} across the entire website!`
-          : `Updated to ${json.data.phoneDisplay} (Note: Read-only filesystem detected on this host).`
-      );
-    } catch {
-      setSaveError('Error saving changes. Please try again.');
+      if (json.persisted === 'kv' || json.persisted === 'github' || json.persisted === 'disk') {
+        setSaveMessage(`Phone number permanently updated to ${displayNumber} across the website!`);
+      } else {
+        setSaveMessage(
+          `Phone number updated to ${displayNumber} on this server instance. (Tip: Add Upstash/Vercel KV or GITHUB_TOKEN env vars for permanent serverless persistence across redeploys.)`
+        );
+      }
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Network error';
+      setSaveError(`Error saving changes (${msg}). Please try again.`);
     } finally {
       setSaving(false);
     }
@@ -303,15 +350,16 @@ export default function AdminPage() {
               <span>Primary Call Phone Number</span>
             </label>
             <input
-              type="text"
+              type="tel"
               required
+              maxLength={15}
               value={phoneInput}
-              onChange={(e) => setPhoneInput(e.target.value)}
-              placeholder="e.g. 8292798681 or +91 82927 98681"
+              onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, ''))}
+              placeholder="e.g. 1234567890"
               className="w-full px-4 py-3.5 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-brand-orange focus:bg-white text-lg sm:text-2xl font-black text-brand-navy tabular-nums focus:outline-none"
             />
             <p className="text-[11px] text-slate-500">
-              Enter 10 digits (auto-formatted as +91 XXXXX XXXXX) or include a country code.
+              10-digit number with no +91 and no spaces (e.g. <strong>1234567890</strong>).
             </p>
           </div>
 
@@ -334,11 +382,12 @@ export default function AdminPage() {
                 <span>Separate WhatsApp Number</span>
               </label>
               <input
-                type="text"
+                type="tel"
                 required
+                maxLength={15}
                 value={whatsappInput}
-                onChange={(e) => setWhatsappInput(e.target.value)}
-                placeholder="e.g. 918292798681"
+                onChange={(e) => setWhatsappInput(e.target.value.replace(/\D/g, ''))}
+                placeholder="e.g. 1234567890"
                 className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-emerald-600 focus:bg-white text-base font-bold text-brand-navy tabular-nums focus:outline-none"
               />
             </div>
