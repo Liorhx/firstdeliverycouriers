@@ -38,8 +38,8 @@ export const siteConfig = {
   },
   contact: {
     // Update phoneDisplay, phoneHref, and whatsappNumber with the client's exact number
-    phoneDisplay: '8292798682',
-    phoneHref: 'tel:8292798682',
+    phoneDisplay: '9101835066',
+    phoneHref: 'tel:9101835066',
     whatsappNumber: '918292798682', // Country code + number without '+' or spaces
     defaultWhatsappMessage:
       'Hello BookOnCall India! I want to enquire about Lodge / Bus / Airport / Ticket Booking or Courier Pickup.',
