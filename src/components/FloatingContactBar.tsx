@@ -27,7 +27,7 @@ export default function FloatingContactBar({ contact }: { contact: ContactData }
           className="flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-5 py-3.5 rounded-full shadow-2xl shadow-emerald-900/25 transition-transform hover:scale-105"
         >
           <MessageCircle className="w-5 h-5" />
-          <span>WhatsApp Booking</span>
+          <span>WhatsApp Pickup</span>
         </a>
       </div>
 

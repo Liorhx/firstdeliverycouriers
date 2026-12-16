@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
-  title: `${siteConfig.brand.name} | Lodge, Bus, Airport, Ticket Bookings & Courier`,
+  title: `${siteConfig.brand.name} | Express Courier & Parcel Delivery On Call`,
   description: siteConfig.brand.description,
   icons: {
     icon: '/icon.svg',
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
   keywords: [
     'bookoncallindia',
     'book on call india',
-    'lodge booking call',
-    'bus booking call',
-    'airport booking call',
-    'tickets booking call',
-    'courier service',
+    'courier pickup on call',
+    'parcel delivery service',
+    'same day courier pickup',
+    'express parcel courier india',
+    'doorstep courier service',
   ],
   openGraph: {
-    title: `${siteConfig.brand.name} | Lodge, Bus, Airport & Ticket Bookings on Call`,
+    title: `${siteConfig.brand.name} | Express Courier & Parcel Delivery On Call`,
     description: siteConfig.brand.description,
     url: 'https://www.bookoncallindia.com/',
     siteName: siteConfig.brand.name,

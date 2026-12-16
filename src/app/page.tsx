@@ -3,10 +3,10 @@ import Image from 'next/image';
 import {
   Phone,
   MessageCircle,
-  BedDouble,
-  Bus,
-  Plane,
-  Ticket,
+  Zap,
+  FileText,
+  Package,
+  Box,
   Truck,
   Headphones,
   CheckCircle2,
@@ -30,14 +30,14 @@ export const dynamic = 'force-dynamic';
 
 function ServiceIcon({ name }: { name: ServiceItem['iconName'] }) {
   switch (name) {
-    case 'bed':
-      return <BedDouble className="w-4 h-4 sm:w-5 sm:h-5 text-brand-orange" />;
-    case 'bus':
-      return <Bus className="w-4 h-4 sm:w-5 sm:h-5 text-brand-orange" />;
-    case 'plane':
-      return <Plane className="w-4 h-4 sm:w-5 sm:h-5 text-brand-orange" />;
-    case 'ticket':
-      return <Ticket className="w-4 h-4 sm:w-5 sm:h-5 text-brand-orange" />;
+    case 'zap':
+      return <Zap className="w-4 h-4 sm:w-5 sm:h-5 text-brand-orange" />;
+    case 'file':
+      return <FileText className="w-4 h-4 sm:w-5 sm:h-5 text-brand-orange" />;
+    case 'package':
+      return <Package className="w-4 h-4 sm:w-5 sm:h-5 text-brand-orange" />;
+    case 'box':
+      return <Box className="w-4 h-4 sm:w-5 sm:h-5 text-brand-orange" />;
     case 'headphones':
       return <Headphones className="w-4 h-4 sm:w-5 sm:h-5 text-brand-orange" />;
     default:
@@ -70,22 +70,22 @@ export default async function HomePage() {
               <div className="lg:col-span-7 space-y-3.5 sm:space-y-5 animate-fade-up">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-[11px] sm:text-xs font-bold text-orange-300">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>Lodge • Bus • Airport • Tickets &amp; Express Courier</span>
+                  <span>Same-Day Doorstep Pickup • Pan-India Parcel Delivery</span>
                 </div>
 
                 <h1 className="text-2xl sm:text-4xl lg:text-[48px] font-extrabold tracking-tight leading-[1.15]">
-                  Lodge, Bus, Airport &amp;{' '}
-                  <span className="text-brand-orange">Ticket Bookings</span>{' '}
-                  Plus Express Courier.
+                  Fast Doorstep{' '}
+                  <span className="text-brand-orange">Courier &amp; Parcel</span>{' '}
+                  Delivery On One Call.
                 </h1>
 
                 <p className="text-sm sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-                  One direct call or WhatsApp message for verified{' '}
-                  <strong className="text-white">Lodge &amp; Room Stays</strong>,{' '}
-                  <strong className="text-white">AC/Volvo Bus Seats</strong>,{' '}
-                  <strong className="text-white">Airport &amp; Flight Bookings</strong>,{' '}
-                  <strong className="text-white">Train/Travel Tickets</strong>, and{' '}
-                  <strong className="text-white">Fast Doorstep Courier</strong>.
+                  One direct call or WhatsApp message for{' '}
+                  <strong className="text-white">30–60 Min Local Pickup</strong>,{' '}
+                  <strong className="text-white">Urgent Documents</strong>,{' '}
+                  <strong className="text-white">Safe Box Packing</strong>,{' '}
+                  <strong className="text-white">Business Cartons</strong>, and{' '}
+                  <strong className="text-white">Pan-India Air &amp; Surface Delivery</strong>.
                 </p>
 
                 {/* Prominent Large Phone Number Callout in Hero */}
@@ -99,7 +99,7 @@ export default async function HomePage() {
                     </div>
                     <div className="leading-tight">
                       <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-orange-300">
-                        24/7 Direct Booking Helpline (Tap to Call)
+                        Direct Courier Pickup Helpline (Tap to Call)
                       </span>
                       <span className="block text-xl sm:text-3xl font-black text-white tracking-wide tabular-nums">
                         {contact.phoneDisplay}
@@ -134,15 +134,15 @@ export default async function HomePage() {
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 pt-1 text-[11px] sm:text-sm text-slate-200">
                   <div className="flex items-center gap-1.5 sm:gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 shrink-0" />
-                    <span>Instant Lodge Booking</span>
+                    <span>30–60 Min Door Pickup</span>
                   </div>
                   <div className="flex items-center gap-1.5 sm:gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 shrink-0" />
-                    <span>Confirmed E-Tickets</span>
+                    <span>Sealed Safe Packing</span>
                   </div>
                   <div className="flex items-center gap-1.5 sm:gap-2 col-span-2 sm:col-span-1">
                     <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 shrink-0" />
-                    <span>Same-Day Courier Pickup</span>
+                    <span>Photo Proof on Delivery</span>
                   </div>
                 </div>
               </div>
@@ -177,18 +177,18 @@ export default async function HomePage() {
         </section>
 
         {/* =================================================================
-            FEATURED LODGE BOOKING SPOTLIGHT (IMPORTANT)
+            FEATURED COURIER PICKUP SPOTLIGHT
             ================================================================= */}
-        <section id="lodge-booking" className="scroll-mt-16 py-6 sm:py-12 lg:py-16 bg-white border-b border-slate-100">
+        <section id="courier-pickup" className="scroll-mt-16 py-6 sm:py-12 lg:py-16 bg-white border-b border-slate-100">
           <ScrollReveal className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div className="bg-gradient-to-br from-orange-50/70 via-white to-slate-50 rounded-2xl sm:rounded-3xl border border-orange-200/80 p-4 sm:p-8 lg:p-10 shadow-md sm:shadow-lg">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-10 items-center">
-                {/* Lodge Feature Image */}
+                {/* Courier Feature Image */}
                 <div className="lg:col-span-6">
                   <div className="relative aspect-[16/10] w-full rounded-xl sm:rounded-2xl overflow-hidden shadow-lg border border-slate-200 group">
                     <Image
-                      src={siteConfig.lodgeSpotlight.image}
-                      alt="Lodge and Stay Booking Lounge Reception"
+                      src={siteConfig.courierSpotlight.image}
+                      alt="Express Doorstep Courier and Parcel Pickup"
                       fill
                       priority
                       quality={80}
@@ -196,33 +196,33 @@ export default async function HomePage() {
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute top-2.5 left-2.5 bg-brand-navy/90 backdrop-blur-sm text-white text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow">
-                      <BedDouble className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-orange" />
-                      <span>Verified Lodge Partner Desk</span>
+                      <Truck className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-orange" />
+                      <span>Doorstep Pickup Desk</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Lodge Feature Details */}
+                {/* Courier Feature Details */}
                 <div className="lg:col-span-6 space-y-3 sm:space-y-4">
                   <span className="inline-block text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-brand-orange bg-orange-100/80 px-2.5 py-1 rounded-full border border-orange-200">
-                    {siteConfig.lodgeSpotlight.badge}
+                    {siteConfig.courierSpotlight.badge}
                   </span>
 
                   <div className="space-y-1 sm:space-y-2">
                     <h2 className="text-xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">
-                      {siteConfig.lodgeSpotlight.title}
+                      {siteConfig.courierSpotlight.title}
                     </h2>
                     <p className="text-xs sm:text-sm font-bold text-slate-700">
-                      {siteConfig.lodgeSpotlight.subtitle}
+                      {siteConfig.courierSpotlight.subtitle}
                     </p>
                   </div>
 
                   <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
-                    {siteConfig.lodgeSpotlight.description}
+                    {siteConfig.courierSpotlight.description}
                   </p>
 
                   <ul className="space-y-1.5 sm:space-y-2">
-                    {siteConfig.lodgeSpotlight.highlights.map((item) => (
+                    {siteConfig.courierSpotlight.highlights.map((item) => (
                       <li
                         key={item}
                         className="flex items-start gap-2 text-xs sm:text-sm font-semibold text-slate-800"
@@ -233,7 +233,7 @@ export default async function HomePage() {
                     ))}
                   </ul>
 
-                  {/* Large Phone Highlight for Lodge Booking */}
+                  {/* Large Phone Highlight for Courier Pickup */}
                   <a
                     href={contact.phoneHref}
                     className="flex items-center justify-between gap-3 p-3 sm:p-3.5 rounded-xl bg-brand-navy text-white hover:bg-slate-800 transition-all hover:-translate-y-0.5 shadow"
@@ -242,7 +242,7 @@ export default async function HomePage() {
                       <Phone className="w-5 h-5 text-brand-orange shrink-0" />
                       <div>
                         <span className="block text-[10px] uppercase tracking-wider text-orange-300 font-bold">
-                          Lodge Booking Call Number
+                          Courier Pickup Call Number
                         </span>
                         <span className="block text-lg sm:text-2xl font-black tracking-wide tabular-nums">
                           {contact.phoneDisplay}
@@ -257,14 +257,14 @@ export default async function HomePage() {
                   <div className="grid grid-cols-1 sm:flex sm:flex-row gap-2.5 pt-0.5">
                     <a
                       href={buildWa(
-                        `Hello ${siteConfig.brand.name}! I want to book a Lodge Room. Please share available rooms and tariff.`
+                        `Hello ${siteConfig.brand.name}! I want to book a Courier / Parcel Pickup. Please share pickup timing and rates.`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="sm:flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition-all hover:-translate-y-0.5"
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" />
-                      <span>Book Lodge on WhatsApp</span>
+                      <span>Book Courier Pickup on WhatsApp</span>
                     </a>
                   </div>
                 </div>
@@ -274,16 +274,16 @@ export default async function HomePage() {
         </section>
 
         {/* =================================================================
-            ALL BOOKING & COURIER SERVICES
+            COURIER & PARCEL DELIVERY SERVICES
             ================================================================= */}
         <section id="services" className="scroll-mt-16 py-6 sm:py-12 lg:py-16 bg-white">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5 sm:space-y-10">
             <ScrollReveal className="text-center max-w-2xl mx-auto space-y-2">
               <span className="inline-block text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-brand-orange bg-orange-50 px-2.5 py-1 rounded-full border border-orange-200">
-                Complete Booking &amp; Delivery Services
+                Complete Courier &amp; Parcel Services
               </span>
               <h2 className="text-xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
-                What We Handle For You On Call &amp; WhatsApp
+                What We Deliver For You On Call &amp; WhatsApp
               </h2>
               <p className="text-xs sm:text-base text-slate-600">
                 Call directly on{' '}
@@ -293,7 +293,7 @@ export default async function HomePage() {
                 >
                   {contact.phoneDisplay}
                 </a>{' '}
-                for Lodge, Bus, Airport, Ticket bookings &amp; Doorstep Courier.
+                for Same-Day City Courier, Urgent Documents &amp; Pan-India Parcel Delivery.
               </p>
             </ScrollReveal>
 
@@ -376,7 +376,7 @@ export default async function HomePage() {
                         className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm transition-colors"
                       >
                         <MessageCircle className="w-4 h-4 shrink-0" />
-                        <span>Book on WhatsApp</span>
+                        <span>Request Pickup on WhatsApp</span>
                       </a>
                     </div>
                   </div>
@@ -394,14 +394,14 @@ export default async function HomePage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
               <div className="space-y-1.5 max-w-2xl">
                 <span className="inline-block text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                  Our Team &amp; Operations
+                  Our Team &amp; Dispatch Operations
                 </span>
                 <h2 className="text-xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
-                  Dedicated Booking Desk &amp; Delivery Team
+                  Dedicated Pickup &amp; Parcel Dispatch Team
                 </h2>
                 <p className="text-xs sm:text-base text-slate-600">
-                  Real people answering your calls, checking live seat and room availability, and
-                  coordinating doorstep pickups every single day.
+                  Real people answering your calls, sealing fragile boxes with care, and
+                  coordinating doorstep courier pickups every single day.
                 </p>
               </div>
               <a
@@ -449,7 +449,7 @@ export default async function HomePage() {
                 Simple 3-Step Process
               </span>
               <h2 className="text-xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
-                How Call &amp; WhatsApp Booking Works
+                How Call &amp; WhatsApp Courier Works
               </h2>
               <p className="text-xs sm:text-base text-slate-600">
                 Call or WhatsApp{' '}
@@ -459,7 +459,7 @@ export default async function HomePage() {
                 >
                   {contact.phoneDisplay}
                 </a>{' '}
-                and get instant confirmation.
+                and schedule your parcel pickup in minutes.
               </p>
             </div>
 
@@ -517,18 +517,18 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              {/* Right: Delivery & Booking Coverage Box */}
+              {/* Right: Courier Delivery Coverage Box */}
               <div className="lg:col-span-5 bg-brand-navy text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-4 sm:space-y-5 shadow-xl">
                 <div className="space-y-1.5">
                   <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-400">
                     <MapPin className="w-4 h-4" />
-                    Routes &amp; Coverage
+                    Delivery Coverage
                   </span>
                   <h3 className="text-lg sm:text-2xl font-extrabold">
-                    All Major Stays, Travel Routes &amp; Parcel Pin Codes
+                    Local Same-Day &amp; 18,000+ Pan-India Pin Codes
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300">
-                    Quick bookings and courier dispatch across local &amp; All-India networks.
+                    Fast courier pickup and reliable parcel dispatch across local &amp; All-India networks.
                   </p>
                 </div>
 
@@ -551,14 +551,14 @@ export default async function HomePage() {
                   </a>
                   <a
                     href={buildWa(
-                      `Hello ${siteConfig.brand.name}, please confirm availability for my booking / pin code.`
+                      `Hello ${siteConfig.brand.name}, please check courier serviceability and rate for my pin code.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
-                    <span>Check Availability on WhatsApp</span>
+                    <span>Check Pin Code on WhatsApp</span>
                   </a>
                 </div>
               </div>
@@ -580,8 +580,8 @@ export default async function HomePage() {
                   Customer Reviews &amp; Ratings
                 </h2>
                 <p className="text-xs sm:text-base text-slate-600">
-                  Rated <strong className="text-brand-navy">4.9 out of 5</strong> by travelers and
-                  businesses for Lodge, Bus, Airport, Ticket bookings &amp; Couriers.
+                  Rated <strong className="text-brand-navy">4.9 out of 5</strong> by families and
+                  businesses for fast Courier &amp; Parcel Delivery.
                 </p>
               </div>
 
@@ -593,7 +593,7 @@ export default async function HomePage() {
                 </div>
                 <div className="text-xs">
                   <span className="font-extrabold text-brand-navy block">4.9 / 5 Average</span>
-                  <span className="text-[11px] text-slate-500">Based on 500+ bookings</span>
+                  <span className="text-[11px] text-slate-500">Based on 500+ deliveries</span>
                 </div>
               </div>
             </div>
@@ -651,10 +651,10 @@ export default async function HomePage() {
             <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
               <div className="text-center sm:text-left">
                 <p className="text-xs font-bold uppercase tracking-wider text-brand-orange">
-                  Need Immediate Booking?
+                  Need Urgent Parcel Pickup?
                 </p>
                 <p className="text-sm sm:text-lg font-extrabold text-brand-navy">
-                  Call our booking desk directly right now
+                  Call our courier dispatch desk directly right now
                 </p>
               </div>
               <a
@@ -694,14 +694,14 @@ export default async function HomePage() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
                 <div className="lg:col-span-7 space-y-3 sm:space-y-4">
                   <span className="inline-block text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-brand-orange">
-                    Instant Booking &amp; Support
+                    Instant Pickup &amp; Dispatch
                   </span>
                   <h2 className="text-xl sm:text-4xl font-extrabold tracking-tight">
-                    Call or WhatsApp For Any Booking Right Now
+                    Call or WhatsApp For Courier Pickup Right Now
                   </h2>
                   <p className="text-xs sm:text-base text-slate-300 leading-relaxed max-w-xl">
-                    Need a lodge room, bus seat, airport transfer/flight ticket, travel ticket, or
-                    urgent courier pickup? Reach our booking desk directly.
+                    Sending urgent documents, fragile boxes, personal gifts, or business cartons?
+                    Reach our courier dispatch desk directly.
                   </p>
 
                   {/* Huge Highlighted Phone Box */}
@@ -775,7 +775,7 @@ export default async function HomePage() {
               © {new Date().getFullYear()} <strong className="text-white">{siteConfig.brand.name}</strong>. All rights reserved.
             </p>
             <p>
-              Booking Helpline:{' '}
+              Courier Helpline:{' '}
               <a
                 href={contact.phoneHref}
                 className="text-white font-extrabold text-sm sm:text-base hover:text-brand-orange tabular-nums"
@@ -785,8 +785,8 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
-            <a href="#lodge-booking" className="hover:text-white transition-colors">
-              Lodge Booking
+            <a href="#courier-pickup" className="hover:text-white transition-colors">
+              Courier Pickup
             </a>
             <a href="#services" className="hover:text-white transition-colors">
               Services

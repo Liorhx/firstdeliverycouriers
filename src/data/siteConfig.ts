@@ -7,7 +7,7 @@ export interface ServiceItem {
   eta: string;
   image: string;
   featured?: boolean;
-  iconName: 'bed' | 'bus' | 'plane' | 'ticket' | 'truck' | 'headphones';
+  iconName: 'truck' | 'package' | 'zap' | 'file' | 'box' | 'headphones';
 }
 
 export interface ReviewItem {
@@ -31,130 +31,130 @@ export const siteConfig = {
     name: 'BookOnCall India',
     shortName: 'BookOnCall',
     domain: 'https://www.bookoncallindia.com',
-    tagline: 'Lodge, Bus, Airport, Ticket Bookings & Express Courier — All On One Call',
+    tagline: 'Express Doorstep Courier & Pan-India Parcel Delivery — All On One Call',
     description:
-      'BookOnCall India — Instant phone & WhatsApp booking desk for Lodge & Room Stays, Bus Tickets, Airport & Flight Bookings, All Travel Tickets, and Express Doorstep Courier Services.',
+      'BookOnCall India — Fast phone & WhatsApp booking for Same-Day Doorstep Courier Pickup, Urgent Documents, Fragile Parcels, Business Cartons, and Pan-India Express Delivery.',
     established: '2019',
   },
   contact: {
     // Update phoneDisplay, phoneHref, and whatsappNumber with the client's exact number
-    phoneDisplay: '9101835066',
-    phoneHref: 'tel:9101835066',
+    phoneDisplay: '8292798681',
+    phoneHref: 'tel:8292798681',
     whatsappNumber: '918292798682', // Country code + number without '+' or spaces
     defaultWhatsappMessage:
-      'Hello BookOnCall India! I want to enquire about Lodge / Bus / Airport / Ticket Booking or Courier Pickup.',
-    email: 'support@bookoncallindia.com',
-    address: 'Shop No. 14, Ground Floor, Central Travel & Courier Hub, Main Road',
-    city: 'Serving Local & All-India Routes',
-    hours: 'Mon – Sun: 7:00 AM – 11:00 PM (Urgent Calls Supported)',
+      'Hello BookOnCall India! I want to book a Courier / Parcel Pickup.',
+    email: 'bookoncallindia9@gmail.com',
+    address: 'Shop No. 14, Ground Floor, Central Courier & Parcel Hub, Main Road',
+    city: 'Local Same-Day Pickup & All-India Parcel Delivery',
+    hours: 'Mon – Sun: 7:00 AM – 11:00 PM (Urgent Pickups Supported)',
   },
   stats: [
-    { value: '25,000+', label: 'Bookings & Deliveries' },
-    { value: '99.2%', label: 'On-Time Confirmation' },
-    { value: '5 Mins', label: 'Call & WhatsApp Response' },
+    { value: '25,000+', label: 'Parcels Delivered' },
+    { value: '99.4%', label: 'On-Time Delivery' },
+    { value: '30–60 Min', label: 'Doorstep Pickup' },
     { value: '4.9 / 5', label: 'Customer Rating' },
   ],
-  lodgeSpotlight: {
-    badge: 'Most Requested • Instant Confirmation',
-    title: 'Lodge & Stay Booking on a Single Call',
-    subtitle: 'Clean AC / Non-AC Lodges, Family Rooms & Transit Stays Near Bus Stands, Stations & Airports',
+  courierSpotlight: {
+    badge: 'Same-Day Doorstep Pickup • Instant Dispatch',
+    title: 'Fast Courier & Parcel Pickup on a Single Call',
+    subtitle: 'Documents, Personal Parcels, E-Commerce Boxes & Business Cartons — Local & Pan-India',
     description:
-      'Need a verified, safe, and budget-friendly lodge or room urgently? Just call or WhatsApp your check-in date, location, and guest count. We verify room availability in real time, share room photos & exact tariff upfront, and confirm your booking immediately.',
-    image: '/images/lodge-booking.jpg',
+      'Need an urgent parcel or document picked up right from your doorstep? Just call or WhatsApp your pickup area, drop city or pin code, and approximate weight. Our rider reaches you fast, seals your parcel safely, and shares live tracking & delivery proof on WhatsApp.',
+    image: '/images/courier-express.jpg',
     highlights: [
-      'AC, Non-AC, Single, Double & Family Lodge Rooms',
-      'Verified Clean Rooms Near Bus Stands, Railway Stations & Airports',
-      'Transparent Per-Day Tariff — No Hidden Charges',
-      'Instant Booking Slip Sent Directly on WhatsApp',
+      '30–60 Minute Doorstep Pickup for Local & Urgent Shipments',
+      'Pan-India Air Express & Economical Surface Cargo Options',
+      'Safe Tamper-Proof Packing & Transparent Per-Kg Rates',
+      'Live WhatsApp Dispatch Slip & Photo Proof on Delivery',
     ],
   },
   services: [
     {
-      id: 'lodge-booking',
-      title: 'Lodge Booking Call',
-      subtitle: 'Verified Stays, AC / Non-AC & Family Rooms',
+      id: 'same-day-courier',
+      title: 'Same-Day Local Courier',
+      subtitle: '30–60 Min Doorstep Pickup & Fast Drop',
       description:
-        'Book clean, comfortable lodges and budget hotels near railway stations, bus terminals, and city centers over a quick phone call or WhatsApp.',
+        'Instant point-to-point courier pickup and delivery within the city for urgent keys, samples, medicines, gifts, and office packets.',
       highlights: [
-        'Instant room availability & photos on WhatsApp',
-        'Hourly / full-day / family lodge options',
-        'Zero middleman confusion & verified check-in',
+        'Rider arrives at your door in 30–60 mins',
+        'Direct point-to-point safe handover',
+        'Live WhatsApp photo proof on delivery',
       ],
-      eta: 'Instant Confirm',
-      image: '/images/lodge-booking.jpg',
+      eta: '2–4 Hrs Local',
+      image: '/images/courier-express.jpg',
       featured: true,
-      iconName: 'bed',
+      iconName: 'zap',
     },
     {
-      id: 'bus-booking',
-      title: 'Bus Booking Call',
-      subtitle: 'AC Sleeper, Volvo & Seater Coaches',
+      id: 'pan-india-parcel',
+      title: 'Pan-India Express Parcels',
+      subtitle: 'Air Priority & Surface Parcel Delivery',
       description:
-        'Call or message your travel route and date to book confirmed AC Sleeper, Volvo, Luxury Seater, and intercity bus seats with preferred seat choice.',
+        'Send personal parcels, household boxes, electronics, and gifts anywhere across 18,000+ Indian pin codes with reliable transit times.',
       highlights: [
-        'Window & lower-sleeper seat preference',
-        'All major state & private luxury operators',
-        'Instant boarding pass sent on WhatsApp',
+        'Next-day Air Express to metro cities',
+        'Budget-friendly Surface delivery across India',
+        'Real-time tracking updates on WhatsApp',
       ],
-      eta: '5 Min Ticket',
-      image: '/images/bus-booking.jpg',
-      iconName: 'bus',
-    },
-    {
-      id: 'airport-booking',
-      title: 'Airport Booking Call',
-      subtitle: 'Flight Tickets, Airport Cabs & Lounge Help',
-      description:
-        'Complete airport travel assistance—domestic & international flight bookings, on-time airport pickup/drop cabs, and terminal transfer coordination.',
-      highlights: [
-        'Best available airfares & baggage info',
-        'On-time airport pickup & drop vehicle booking',
-        '24/7 flight timing & rescheduling support',
-      ],
-      eta: 'Priority Desk',
-      image: '/images/airport-booking.jpg',
-      iconName: 'plane',
-    },
-    {
-      id: 'tickets-booking',
-      title: 'All Tickets Booking Call',
-      subtitle: 'Train, Flight, Bus & Urgent Travel Tickets',
-      description:
-        'Skip complicated booking apps and payment failures. Tell us your route and passenger names—we book confirmed tickets and send PDF e-tickets to your WhatsApp.',
-      highlights: [
-        'Train, Flight & Intercity Bus tickets',
-        'Single, family & group ticket bookings',
-        'Fast cancellation & date-change assistance',
-      ],
-      eta: 'Fast E-Ticket',
-      image: '/images/tickets-booking.jpg',
-      iconName: 'ticket',
-    },
-    {
-      id: 'courier-delivery',
-      title: 'Courier & Parcel Delivery',
-      subtitle: 'Same-Day Pickup & Pan-India Dispatch',
-      description:
-        'Doorstep pickup for urgent documents, luggage, personal parcels, and business cartons with sealed packing and live WhatsApp delivery updates.',
-      highlights: [
-        '30–60 min local doorstep pickup',
-        'Pan-India Air & Surface parcel delivery',
-        'Photo proof & signature confirmation',
-      ],
-      eta: 'Same Day / 1–4 Days',
-      image: '/images/courier-handover.jpg',
+      eta: '1–4 Days India',
+      image: '/images/courier-warehouse.jpg',
       iconName: 'truck',
     },
     {
-      id: 'dedicated-desk',
-      title: '24×7 Call & WhatsApp Desk',
-      subtitle: 'Direct Human Support — No Bots',
+      id: 'document-dispatch',
+      title: 'Urgent Document Courier',
+      subtitle: 'Legal Papers, Contracts, Passports & Files',
       description:
-        'Speak directly with our booking and dispatch team anytime you need a lodge room, bus seat, flight ticket, or urgent courier pickup.',
+        'Tamper-evident waterproof sleeves for signed agreements, audit files, university certificates, invoices, and confidential office mail.',
       highlights: [
-        'Direct call & WhatsApp coordination',
-        'Transparent rates before confirmation',
-        'Trusted by regular travelers & businesses',
+        'Sealed tamper-proof document pouches',
+        'OTP / recipient signature confirmation',
+        'Priority desk handling for zero misrouting',
+      ],
+      eta: 'Priority Secure',
+      image: '/images/courier-handover.jpg',
+      iconName: 'file',
+    },
+    {
+      id: 'safe-packing-cartons',
+      title: 'Fragile Packing & Parcel Boxes',
+      subtitle: 'Bubble Wrap, Corrugated Boxes & Sealing',
+      description:
+        'No box or tape at home? Our pickup team brings sturdy cartons, bubble wrap, and strapping to pack fragile items safely at your doorstep.',
+      highlights: [
+        'Doorstep box packing & moisture-safe taping',
+        'Cushioned handling for fragile & gift items',
+        'Clear shipping labels & weight verification',
+      ],
+      eta: 'Pack & Ship',
+      image: '/images/courier-packing.jpg',
+      iconName: 'package',
+    },
+    {
+      id: 'business-bulk-cargo',
+      title: 'Business & Bulk Cartons',
+      subtitle: 'Daily Shop, Boutique & Commercial Dispatches',
+      description:
+        'Scheduled daily parcel pickups and discounted multi-box cargo rates for boutiques, wholesalers, pharmacies, offices, and online sellers.',
+      highlights: [
+        'Dedicated daily pickup time slots',
+        'Special per-kg rates for heavy cartons',
+        'Monthly consolidated GST billing support',
+      ],
+      eta: 'Commercial Desk',
+      image: '/images/courier-warehouse.jpg',
+      iconName: 'box',
+    },
+    {
+      id: 'dedicated-courier-desk',
+      title: '24×7 Courier Support Desk',
+      subtitle: 'Direct Human Assistance — Zero Bots',
+      description:
+        'Speak directly with our dispatch coordinator anytime for instant rate quotes, urgent pickup requests, address updates, or shipment tracking.',
+      highlights: [
+        'Direct phone & WhatsApp coordination',
+        'Upfront rate confirmation before pickup',
+        'Trusted by families & regular businesses',
       ],
       eta: 'Always Responsive',
       image: '/images/support-desk-1.jpg',
@@ -163,87 +163,87 @@ export const siteConfig = {
   ] as ServiceItem[],
   galleryImages: [
     {
-      src: '/images/lodge-booking.jpg',
-      title: 'Lodge & Stay Booking Desk',
-      caption: 'Clean, verified lodge rooms booked instantly over a call',
-    },
-    {
-      src: '/images/support-team.jpg',
-      title: 'Live Call & Booking Support',
-      caption: 'Dedicated specialists handling bus, airport & ticket bookings',
+      src: '/images/courier-express.jpg',
+      title: 'Fast Doorstep Pickup',
+      caption: 'Uniformed riders collecting parcels right from your home or office',
     },
     {
       src: '/images/courier-packing.jpg',
-      title: 'Careful Parcel Packing',
-      caption: 'Safe sealing & doorstep courier dispatch',
+      title: 'Safe Sealing & Packing',
+      caption: 'Careful taping, labeling & protective packaging for every box',
     },
     {
       src: '/images/courier-warehouse.jpg',
-      title: 'Express Dispatch & Logistics',
-      caption: 'Fast sorting & reliable Pan-India delivery',
+      title: 'Fast Sorting & Dispatch',
+      caption: 'Organized Air & Surface hubs for on-time Pan-India delivery',
+    },
+    {
+      src: '/images/support-team.jpg',
+      title: 'Live Call & Tracking Desk',
+      caption: 'Real dispatch coordinators updating you directly on WhatsApp',
     },
   ],
   workflowSteps: [
     {
       step: '01',
-      title: 'Call or WhatsApp Your Requirement',
+      title: 'Call or WhatsApp Your Pickup Details',
       description:
-        'Tell us what you need—Lodge stay, Bus ticket, Airport/Flight booking, Travel ticket, or Courier pickup—along with date, route, or destination.',
+        'Share your pickup address, drop city/pin code, and approximate parcel weight or size via phone call or WhatsApp.',
     },
     {
       step: '02',
-      title: 'Get Instant Options & Exact Price',
+      title: 'Instant Rate Quote & Doorstep Pickup',
       description:
-        'We check live availability right away, share lodge room details, seat options, flight timings, or courier charges with zero hidden fees.',
+        'We give you the exact Air or Surface courier rate upfront and dispatch a rider to pick up and seal your parcel at your doorstep.',
     },
     {
       step: '03',
-      title: 'Instant Confirmation on WhatsApp',
+      title: 'Live Tracking & Delivery Confirmation',
       description:
-        'Receive your confirmed lodge booking slip, bus/flight/train e-ticket PDF, or courier dispatch receipt directly on your WhatsApp.',
+        'Receive your airway bill / tracking receipt on WhatsApp along with timely status updates and photo/signature proof on delivery.',
     },
   ],
   coverageAreas: [
-    'Lodge & Hotel Bookings near Major Bus Stands, Stations & City Centers',
-    'AC Sleeper & Volvo Bus Routes Across All Major Cities',
-    'Domestic & International Airport Ticket & Cab Transfers',
-    'Train, Flight & Multi-City Group Ticket Reservations',
-    'Same-Day Local Courier Pickup (30–60 Min Arrival)',
-    'Pan-India Parcel & Document Delivery (18,000+ Pin Codes)',
+    'Same-Day Local City Courier Pickup (30–60 Min Rider Arrival)',
+    'Express Next-Day Air Courier to All Metro & Tier-1 Cities',
+    'Pan-India Surface Parcel & Heavy Box Delivery (18,000+ Pin Codes)',
+    'Sealed Legal, Banking, Office & University Document Dispatch',
+    'Daily E-Commerce, Boutique & Small Business Parcel Pickups',
+    'Fragile Items, Homemade Food Boxes & Family Gift Parcels',
   ],
   whyChooseUs: [
     {
-      title: 'One Call For Every Travel & Courier Need',
+      title: 'Doorstep Pickup in 30–60 Minutes',
       description:
-        'No need to juggle 5 different apps—book your lodge, bus, airport ticket, or send a parcel from one trusted contact.',
+        'Skip standing in long courier queues—call once and our rider collects the parcel straight from your home, shop, or office.',
     },
     {
       title: 'Real Human Support, Zero Bots',
       description:
-        'Talk directly to our team on phone or WhatsApp for seat preferences, late check-ins, flight changes, or urgent parcel tracking.',
+        'Speak directly with our dispatch coordinator on call or WhatsApp for rate checks, urgent pickups, and live delivery status.',
     },
     {
       title: 'Upfront & Transparent Rates',
       description:
-        'We share exact lodge tariffs, ticket prices, and courier charges before confirming—zero surprise fees.',
+        'Know your exact per-kg Air or Surface shipping cost before pickup—zero surprise surcharges or hidden fees.',
     },
     {
-      title: 'Verified Stays & Safe Parcels',
+      title: 'Safe Handling & Photo Proof',
       description:
-        'Every lodge partner is vetted for cleanliness and safety, and every courier parcel is sealed and tracked until delivery.',
+        'Every document and box is sealed cleanly and tracked closely until we share delivery confirmation with you.',
     },
   ],
   reviews: [
     {
       id: 'rev-1',
-      name: 'Vikram Rathore',
-      role: 'Frequent Traveler',
-      city: 'Verified Client',
+      name: 'Amit Sharma',
+      role: 'Chartered Accountant',
+      city: 'Local Client',
       rating: 5,
-      serviceUsed: 'Lodge Booking Call',
+      serviceUsed: 'Urgent Document Courier',
       comment:
-        'Reached late at night and needed a clean family lodge near the station. Called once, got room photos on WhatsApp in 3 minutes, and checked in smoothly without any hassle.',
-      date: '1 week ago',
+        'Sent urgent signed audit documents across town—rider picked up within 25 minutes and shared delivery photo confirmation on WhatsApp.',
+      date: '4 days ago',
     },
     {
       id: 'rev-2',
@@ -251,81 +251,81 @@ export const siteConfig = {
       role: 'Boutique Owner',
       city: 'Daily Client',
       rating: 5,
-      serviceUsed: 'Courier & Tickets',
+      serviceUsed: 'Business Parcel Pickup',
       comment:
-        'They handle both our daily boutique parcel couriers and all our family bus & train ticket bookings. Always responsive on WhatsApp and super honest with rates.',
-      date: '2 weeks ago',
+        'They handle all our daily boutique customer parcels across India. Always on time for pickup and very helpful with WhatsApp tracking.',
+      date: '1 week ago',
     },
     {
       id: 'rev-3',
       name: 'Rajesh Gupta',
-      role: 'Business Traveler',
-      city: 'Verified Client',
+      role: 'Hardware Wholesaler',
+      city: 'Commercial Account',
       rating: 5,
-      serviceUsed: 'Airport Booking Call',
+      serviceUsed: 'Bulk Cartons Delivery',
       comment:
-        'Booked my morning flight ticket plus airport pickup cab and a nearby lodge for my colleague on a single call. Everything was coordinated on time.',
-      date: '3 weeks ago',
+        'Sent 4 heavy spare-parts cartons through Surface cargo. Transparent weight calculation, neat strapping, and delivered ahead of schedule.',
+      date: '2 weeks ago',
     },
     {
       id: 'rev-4',
       name: 'Neha Kulkarni',
       role: 'HR Coordinator',
-      city: 'Corporate Account',
+      city: 'Corporate Client',
       rating: 5,
-      serviceUsed: 'Bus Booking Call',
+      serviceUsed: 'Pan-India Air Express',
       comment:
-        'Booked 6 AC Volvo sleeper seats for our staff trip on short notice. Got lower berths together and instant e-tickets on WhatsApp within 10 minutes.',
-      date: '1 month ago',
+        'Dispatched laptop kits and welcome boxes to remote employees in 5 different cities. Every box reached safely with zero follow-up headache.',
+      date: '3 weeks ago',
     },
     {
       id: 'rev-5',
-      name: 'Amit Sharma',
-      role: 'Chartered Accountant',
-      city: 'Local Client',
+      name: 'Vikram Rathore',
+      role: 'Home Sender',
+      city: 'Verified Client',
       rating: 5,
-      serviceUsed: 'Courier Delivery',
+      serviceUsed: 'Fragile & Gift Parcel',
       comment:
-        'Sent urgent signed audit documents across the city—rider picked up within 25 minutes and shared delivery photo confirmation on WhatsApp.',
+        'Had no packing box for a delicate family gift parcel. Their rider brought cardboard and bubble wrap right to our home and packed it neatly.',
       date: '1 month ago',
     },
     {
       id: 'rev-6',
       name: 'Sandeep Tiwari',
-      role: 'Family Traveler',
-      city: 'Verified Client',
+      role: 'Pharmacy Manager',
+      city: 'Regular Client',
       rating: 5,
-      serviceUsed: 'Tickets Booking Call',
+      serviceUsed: 'Same-Day Courier',
       comment:
-        'Best service for urgent tickets and lodge stays when traveling with elders. One phone call and they take care of everything clearly.',
-      date: '2 months ago',
+        'One quick phone call and they arrange immediate pickup for urgent patient parcels. Best courier service when speed and reliability matter.',
+      date: '1 month ago',
     },
   ] as ReviewItem[],
   faqs: [
     {
-      question: 'How do I book a Lodge, Bus, Airport, or Travel Ticket on call?',
+      question: 'How do I book a courier or parcel pickup on call?',
       answer:
-        'Click any Call or WhatsApp button on this page (or fill the Quick Booking form above). Tell us your travel dates, city/route, or lodge stay requirement—we share live options & rates in minutes and confirm right away.',
+        'Click any Call or WhatsApp button on this page (or fill the Quick Pickup form above). Share your pickup address, destination pin code, and approximate parcel weight—our rider will be dispatched right away.',
     },
     {
-      question: 'Can I see lodge room details before confirming?',
+      question: 'How fast can you pick up my parcel from my doorstep?',
       answer:
-        'Yes! Before confirming any lodge booking, we share room type (AC/Non-AC/Family), location details, photos when available, and the exact tariff on WhatsApp.',
+        'For local city pickups, our courier rider usually arrives within 30 to 60 minutes of your confirmation call or WhatsApp message.',
     },
     {
-      question: 'How fast do I receive my bus, flight, or train ticket?',
+      question: 'Do you handle both small documents and heavy parcel cartons?',
       answer:
-        'As soon as you approve the fare and passenger details, we book the ticket and send the official PDF e-ticket / PNR slip directly to your WhatsApp within minutes.',
+        'Yes! We deliver confidential legal/office envelopes, personal gift boxes, fragile parcels, and heavy commercial cartons via both Air Express and economical Surface cargo across 18,000+ Indian pin codes.',
     },
     {
-      question: 'Do you still provide doorstep courier & parcel delivery?',
+      question: 'What if I do not have packing boxes or tape ready?',
       answer:
-        'Yes! Alongside lodge, bus, airport, and ticket bookings, we provide 30–60 minute local courier pickup, urgent document dispatch, and Pan-India parcel delivery.',
+        'Just let us know on the call or WhatsApp—our pickup team carries tamper-proof document pouches, tape, bubble wrap, and boxes so your parcel is packed safely at pickup.',
     },
     {
       question: 'What payment methods are accepted?',
       answer:
-        'We accept UPI (Google Pay, PhonePe, Paytm), bank transfer, cash at pickup/desk, and monthly consolidated billing for regular corporate clients.',
+        'We accept UPI (Google Pay, PhonePe, Paytm), cash at pickup, bank transfer, and monthly consolidated GST billing for regular business clients.',
     },
   ] as FaqItem[],
 };

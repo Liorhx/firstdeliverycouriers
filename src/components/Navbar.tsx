@@ -6,8 +6,8 @@ import { siteConfig } from '@/data/siteConfig';
 import type { ContactData } from '@/lib/contactStore';
 
 const navLinks = [
-  { label: 'Lodge Booking', href: '#lodge-booking' },
-  { label: 'All Services', href: '#services' },
+  { label: 'Courier Pickup', href: '#courier-pickup' },
+  { label: 'Courier Services', href: '#services' },
   { label: 'How It Works', href: '#how-it-works' },
   { label: 'Reviews', href: '#reviews' },
   { label: 'Contact', href: '#contact' },
@@ -98,7 +98,7 @@ export default function Navbar({ contact }: { contact: ContactData }) {
                 <span className="text-brand-orange"> India</span>
               </span>
               <span className="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-500 truncate">
-                bookoncallindia.com • Lodge • Bus • Airport
+                bookoncallindia.com • Courier &amp; Parcel
               </span>
             </div>
           </a>
